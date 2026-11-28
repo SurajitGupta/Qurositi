@@ -1,0 +1,104 @@
+
+media:
+  input: media
+  output: /media
+
+content:
+  - name: articles
+    label: Knowledge Library
+    type: collection
+    path: content/articles
+    format: json
+    filename: "{primary}.json"
+    view:
+      primary: title
+      fields: [title, category, status]
+    fields:
+      - name: title
+        label: Article Title
+        type: string
+        required: true
+
+      - name: author
+        label: Author
+        type: string
+        default: Surajit Gupta
+
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values:
+            - Learnings
+            - Ideas & Inspirations
+            - Developments
+            - Business Perspectives
+            - Journal
+            - AI Lab
+
+      - name: summary
+        label: Short Description
+        type: text
+        required: true
+
+      - name: body
+        label: Article Content
+        type: rich-text
+        options:
+          format: html
+
+      - name: cover
+        label: Cover Image
+        type: image
+
+      - name: attachment
+        label: Supporting Document
+        type: file
+
+      - name: credit
+        label: Original Author or Creator
+        type: string
+
+      - name: source
+        label: Original Source URL
+        type: string
+
+      - name: perspective
+        label: My Perspective
+        type: rich-text
+        options:
+          format: html
+
+      - name: tags
+        label: Tags
+        type: string
+        description: Separate tags using commas.
+
+      - name: project_start
+        label: Project Inception
+        type: string
+
+      - name: project_status
+        label: Project Status
+        type: select
+        options:
+          values:
+            - Not Applicable
+            - Idea
+            - In Progress
+            - Completed
+
+      - name: demo_url
+        label: Live Prototype URL
+        type: string
+
+      - name: status
+        label: Publication Status
+        type: select
+        required: true
+        default: Draft
+        options:
+          values:
+            - Draft
+            - Published
