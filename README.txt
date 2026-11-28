@@ -1,2 +1,2 @@
-QUROSITI — Local homepage preview
-Open index.html in Edge or Chrome. Search, filter and edit sample entries. Browser storage is local, not a live CMS. Export backups. Before public deployment, remove sample content and disable local editing or implement authenticated administration. Domain is not connected yet.
+QUROSITI V1.1 — public read-only website
+Open index.html locally. Upload all six files at the root of the existing GitHub repository and commit together. Keep the existing CNAME file and any domain verification settings unchanged. No DNS edits needed. Public site reads entries.js only; no localStorage, editing, drafts or secrets. The travel assistant is a case study, not a live demo. Review business details before publication. The original infographic is excluded pending status/brand accuracy review.
