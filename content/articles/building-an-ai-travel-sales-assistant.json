@@ -1,0 +1,12 @@
+{
+  "title": "Building an AI Travel Sales Assistant",
+  "author": "Surajit Gupta",
+  "category": "Developments",
+  "summary": "From a real business problem to a working conversational AI prototype",
+  "body": "<h2>The business problem</h2><p>Growing customer enquiries through Facebook and Instagram created an opportunity to automate the initial stages of the travel sales journey.</p><h2>The objective</h2><p>Develop an AI-powered conversational assistant that understands customer requirements, recommends suitable travel packages, generates reliable quotations and captures qualified leads for human follow-up.</p><h2>The learning journey</h2><p>This project explores the practical application of LLMs, structured outputs, conversation state, tool calling, deterministic pricing, workflow orchestration, timeouts, retry policies and logging.</p><h2>The future</h2><p>A unified conversational assistant integrated with the website, Facebook, Instagram, CRM and a central reservation system.</p><p>This is an ongoing learning and development initiative.</p>",
+  "perspective": "<p></p>",
+  "tags": "AI, LLM,RAG, Agentic AI, Travel, Python",
+  "project_start": "October 2026",
+  "project_status": "In Progress",
+  "status": "Draft"
+}
