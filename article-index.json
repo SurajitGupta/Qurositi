@@ -1,0 +1,4 @@
+---
+layout: null
+---
+[{% assign first = true %}{% for file in site.static_files %}{% if file.path contains '/content/articles/' and file.extname == '.json' %}{% unless first %},{% endunless %}{{ file.path | relative_url | jsonify }}{% assign first = false %}{% endif %}{% endfor %}]
