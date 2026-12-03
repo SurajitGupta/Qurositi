@@ -1,104 +1,125 @@
-
+settings:
+  content:
+    merge: true
 media:
   input: media
   output: /media
-
 content:
   - name: articles
-    label: Knowledge Library
+    label: Content Library
     type: collection
     path: content/articles
     format: json
     filename: "{primary}.json"
     view:
       primary: title
-      fields: [title, category, status]
+      fields: [title, content_type, domain, status]
     fields:
       - name: title
         label: Article Title
         type: string
         required: true
-
       - name: author
         label: Author
         type: string
         default: Surajit Gupta
-
-      - name: category
-        label: Category
+      - name: content_type
+        label: Content Type
+        description: Select a type for new entries; old entries can use their legacy category.
         type: select
-        required: true
         options:
-          values:
-            - Learnings
-            - Ideas & Inspirations
-            - Developments
-            - Business Perspectives
-            - Journal
-            - AI Lab
-
+          values: [Perspective, Knowledge Article, Applied Solution, Experiment, Journal Entry]
+      - name: domain
+        label: Subject Domain
+        type: select
+        options:
+          values: [Pricing & RGM, Supply Chain & Operations, Data Science & ML, GenAI & Agentic AI, Leadership & Strategy, General]
+      - name: module
+        label: Knowledge Module
+        description: For Knowledge Articles only.
+        type: select
+        options:
+          values: [Machine Learning, Deep Learning, Large Language Models, "Embeddings, Vector DB & RAG", Agentic AI, Production AI & MLOps, Commercial Decision Science, Supply Chain Analytics]
+      - name: category
+        label: Legacy Category (optional)
+        description: Retained for existing articles. Use Content Type for new entries.
+        type: select
+        options:
+          values: [Learnings, Ideas & Inspirations, Developments, Business Perspectives, Journal, AI Lab]
+      - name: featured
+        label: Feature on Homepage
+        type: boolean
       - name: summary
         label: Short Description
         type: text
         required: true
-
       - name: body
         label: Article Content
         type: rich-text
         options:
           format: html
-
       - name: cover
         label: Cover Image
         type: image
-
       - name: attachment
         label: Supporting Document
         type: file
-
+      - name: technical_attachment
+        label: Technical Walkthrough
+        type: file
       - name: credit
         label: Original Author or Creator
         type: string
-
       - name: source
         label: Original Source URL
         type: string
-
+      - name: contributors
+        label: Project Contributors
+        description: Credit original collaborators and confirm permission before publication.
+        type: text
+      - name: project_origin
+        label: Project Origin
+        type: select
+        options:
+          values: [Independent project, Collaborative academic project, Professional case study, Curated learning, Original perspective]
+      - name: references
+        label: References and Attribution
+        type: rich-text
+        options:
+          format: html
+      - name: data_disclosure
+        label: Data and Permissions Disclosure
+        type: text
       - name: perspective
         label: My Perspective
         type: rich-text
         options:
           format: html
-
       - name: tags
         label: Tags
         type: string
         description: Separate tags using commas.
-
       - name: project_start
         label: Project Inception
         type: string
-
       - name: project_status
         label: Project Status
         type: select
         options:
-          values:
-            - Not Applicable
-            - Idea
-            - In Progress
-            - Completed
-
+          values: [Not Applicable, Idea, In Progress, Completed, Completed Case Study, Live Prototype, Planned]
       - name: demo_url
         label: Live Prototype URL
         type: string
-
+      - name: code_url
+        label: Public Source Code URL
+        type: string
+      - name: experiment_url
+        label: Experiment URL
+        type: string
       - name: status
         label: Publication Status
         type: select
         required: true
         default: Draft
         options:
-          values:
-            - Draft
-            - Published
+          values: [Draft, Published]

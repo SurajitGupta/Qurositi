@@ -27,5 +27,21 @@ window.QurositiCMS = (() => {
     }
     for(const n of parsed.body.childNodes)visit(n,result);return result;
   }
-  return {load,rich,url,text,projectSlug};
+  const types = ['Perspective','Knowledge Article','Applied Solution','Experiment','Journal Entry'];
+  const domains = ['Pricing & RGM','Supply Chain & Operations','Data Science & ML','GenAI & Agentic AI','Leadership & Strategy','General'];
+  const legacyTypes = {'Learnings':'Knowledge Article','Ideas & Inspirations':'Perspective','Developments':'Applied Solution','Business Perspectives':'Perspective','Journal':'Journal Entry','AI Lab':'Experiment'};
+  const modules = ['Machine Learning','Deep Learning','Large Language Models','Embeddings, Vector DB & RAG','Agentic AI','Production AI & MLOps','Commercial Decision Science','Supply Chain Analytics'];
+  function normalize(a) {
+    const travel = a.slug === projectSlug || a.href === 'travel-assistant.html';
+    const tags = Array.isArray(a.tags) ? a.tags.filter(t=>typeof t==='string') : text(a.tags).split(',').map(t=>t.trim()).filter(Boolean);
+    const corpus = [a.title,a.category,...tags].join(' ').toLowerCase();
+    let inferred = 'General';
+    if (travel || /\b(agentic|rag|llm|genai|generative ai|embeddings|chatbot|ai)\b/.test(corpus)) inferred = 'GenAI & Agentic AI';
+    else if (/\b(supply chain|inventory|replenishment|logistics|forecasting)\b/.test(corpus)) inferred = 'Supply Chain & Operations';
+    else if (/\b(pricing|price|rgm|promotion|elasticity)\b/.test(corpus)) inferred = 'Pricing & RGM';
+    else if (/\b(leadership|strategy|transformation)\b/.test(corpus)) inferred = 'Leadership & Strategy';
+    else if (/\b(machine learning|data science|regression|classification|ml)\b/.test(corpus)) inferred = 'Data Science & ML';
+    return {...a,tags,author:text(a.author)||'Surajit Gupta',content_type:types.includes(a.content_type)?a.content_type:(travel?'Applied Solution':legacyTypes[a.category]||'Journal Entry'),domain:domains.includes(a.domain)?a.domain:inferred,featured:a.featured===true||(travel&&a.featured!==false),project_start:text(a.project_start)||text(a.inception),project_status:text(a.project_status)||(travel?'In Progress':''),module:text(a.module)};
+  }
+  return {load,rich,url,text,projectSlug,normalize,types,domains,modules};
 })();
