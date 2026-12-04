@@ -1,0 +1,11 @@
+{
+  "title": "Understanding Demand Patterns: Before Choosing a Forecasting Model",
+  "author": "Surajit Gupta",
+  "content_type": "Knowledge Article",
+  "domain": "Supply Chain & Operations",
+  "category": "Learnings",
+  "featured": true,
+  "summary": "Why do different products require different forecasting approaches? Explore demand classification, intermittency, variability, seasonality and structural changes, and understand how these characteristics influence forecasting model selection.",
+  "experiment_url": "https://qurositi.com/forecasting-arena.html",
+  "status": "Draft"
+}
