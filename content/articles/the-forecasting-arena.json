@@ -13,6 +13,6 @@
   "perspective": "<p>The sophistication of a forecasting model should be determined by the nature of demand and the business decision it supports, not by the complexity of the algorithm.</p><p>The objective is not merely to minimize forecast error, but to improve inventory availability, optimize working capital and enable better commercial decisions.</p>",
   "tags": "Forecasting, Supply Chain, Machine Learning, Model Evaluation, Inventory Optimization, Decision Science.",
   "project_status": "Completed",
-  "experiment_url": "https://qurositi.com/forecasting-arena.html?utm_source=chatgpt.com",
+  "experiment_url": "https://qurositi.com/forecasting-arena.html",
   "status": "Published"
 }
