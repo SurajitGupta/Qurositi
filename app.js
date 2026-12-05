@@ -14,7 +14,54 @@ function card(e){const a=el('article','card');const cover=C.url(e.cover);if(cove
 function filters(root,options,current,onChange){root.replaceChildren();for(const value of options){const b=el('button',value===current?'active':'',value);b.type='button';b.setAttribute('aria-pressed',String(value===current));b.onclick=()=>{onChange(value);render();b.blur();const next=[...root.children].find(x=>x.textContent===value);if(next)next.focus();};root.append(b);}}
 function render(){if(view==='about')return;const base=entries.filter(e=>type==='All'||e.content_type===type);const q=$('search').value.trim().toLowerCase();const list=base.filter(e=>(domain==='All'||e.domain===domain)&&[e.title,e.summary,e.category,e.content_type,e.domain,e.module,e.author,...e.tags].join(' ').toLowerCase().includes(q));if(view==='home')filters($('type-filters'),['All',...C.types],type,x=>type=x);filters($('filters'),['All',...C.domains],domain,x=>domain=x);$('count').textContent=list.length+(list.length===1?' entry':' entries')+loadNote;const root=$('cards');root.replaceChildren();root.classList.toggle('module-list',view==='knowledge');if(!list.length){root.append(el('p','empty-state',loadNote.includes('unavailable')?'Content is temporarily unavailable. Please try again.':'No matching published entries yet. New content will appear here when published.'));return;}if(view==='knowledge'){const groups=new Map();for(const e of list){const key=e.module||'Other learning notes';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(e);}const keys=[...groups.keys()].sort((a,b)=>(C.modules.includes(a)?C.modules.indexOf(a):99)-(C.modules.includes(b)?C.modules.indexOf(b):99)||a.localeCompare(b));for(const key of keys){const group=el('section','module-group'), grid=el('div','cards');group.append(el('h3','module-heading',key));for(const e of groups.get(key))grid.append(card(e));group.append(grid);root.append(group);}}else for(const e of list)root.append(card(e));}
 function renderFeatured(){if(view!=='home')return;const root=$('featured-cards');root.replaceChildren();const list=entries.filter(e=>e.featured).slice(0,3);for(const e of list)root.append(card(e));if(!list.length)root.append(el('p','empty-state','Featured articles and projects will appear here.'));}
-function merge(articles){const mapped=articles.map(a=>C.normalize({...a,href:'article.html?entry='+encodeURIComponent(a.slug)}));const seen=new Set(mapped.map(a=>a.slug));const titles=new Set(mapped.map(a=>a.title.trim().toLowerCase()));return [...mapped,...legacy.filter(e=>!(e.href==='travel-assistant.html'&&seen.has(C.projectSlug))&&!titles.has(e.title.trim().toLowerCase()))];}
+
+function sortRGMTools(items) {
+    const getNumber = e => {
+        if (
+            e.domain !== 'Pricing & RGM' ||
+            e.content_type !== 'Experiment'
+        ) return null;
+
+        const match = e.title.match(/^\s*(\d+)\.\s*/);
+        return match ? Number(match[1]) : null;
+    };
+
+    const sorted = items
+        .filter(e => getNumber(e) !== null)
+        .sort((a, b) => getNumber(a) - getNumber(b));
+
+    let index = 0;
+
+    return items.map(e =>
+        getNumber(e) !== null ? sorted[index++] : e
+    );
+}
+
+function merge(articles) {
+    const mapped = articles.map(a =>
+        C.normalize({
+            ...a,
+            href: 'article.html?entry=' + encodeURIComponent(a.slug)
+        })
+    );
+
+    const seen = new Set(mapped.map(a => a.slug));
+    const titles = new Set(
+        mapped.map(a => a.title.trim().toLowerCase())
+    );
+
+    const combined = [
+        ...mapped,
+        ...legacy.filter(e =>
+            !(e.href === 'travel-assistant.html' &&
+              seen.has(C.projectSlug)) &&
+            !titles.has(e.title.trim().toLowerCase())
+        )
+    ];
+
+    return sortRGMTools(combined);
+}
+
 for(const a of document.querySelectorAll('nav [data-view]'))if(a.dataset.view===view)a.setAttribute('aria-current','page');
 for(const id of ['hero','discover','featured'])$(id).hidden=view!=='home';$('entries').hidden=view==='about';$('about').hidden=!(view==='home'||view==='about');$('type-filters').hidden=view!=='home';
 if(view!=='home')document.title=config.title+' | Qurositi';
