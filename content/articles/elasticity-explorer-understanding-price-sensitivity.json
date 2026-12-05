@@ -3,6 +3,7 @@
   "author": "Surajit Gupta",
   "content_type": "Experiment",
   "domain": "Pricing & RGM",
+  "module": "Commercial Decision Science",
   "category": "AI Lab",
   "featured": false,
   "summary": "An interactive commercial analytics tool to estimate and explore price elasticity across individual products, SKU classifications and portfolios. Experiment with 52 weeks of synthetic retail data or import your own Excel dataset to understand price sensitivity and elasticity stability.",
