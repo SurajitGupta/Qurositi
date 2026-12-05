@@ -11,6 +11,7 @@
   "contributors": "Methodological foundations:\n\n1. IAS 2 — Inventories, International Accounting Standards Board. FIFO and weighted-average inventory costing principles.\n\n2. Chopra, S. — Supply Chain Management: Strategy, Planning, and Operation. Inventory management and supply chain planning.\n\n3. Hyndman, R. J., & Athanasopoulos, G. — Forecasting: Principles and Practice, 3rd Edition.\nhttps://otexts.com/fpp3/\n\nThe cost-layer simulation engine, synthetic purchase orders, inventory assumptions and interactive visualizations were independently developed for Qurositi with AI assistance.\n\nThe application uses simplified inventory accounting and demand assumptions for educational purposes and does not constitute a certified accounting system.",
   "perspective": "<p>The P&amp;L is often the last place where an organization discovers emerging margin pressure. Purchase cost changes, inventory composition and sales velocity provide early signals that can help commercial leaders anticipate profitability risks.</p><p>The objective is to move from reactive margin management to predictive commercial intelligence by understanding not only how much costs will change, but when those changes will impact profitability.</p>",
   "tags": "Cost Forecasting, FIFO, Weighted Average Costing, Inventory Management, Margin Protection, RGM, Demand Forecasting, Predictive Analytics",
+  "project_status": "Completed",
   "experiment_url": "https://qurositi.com/cost-layer-forecaster.html",
   "status": "Published"
 }
