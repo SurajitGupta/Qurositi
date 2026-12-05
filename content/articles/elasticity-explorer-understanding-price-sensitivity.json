@@ -1,0 +1,13 @@
+{
+  "title": "Elasticity Explorer — Understanding Price Sensitivity",
+  "author": "Surajit Gupta",
+  "content_type": "Experiment",
+  "domain": "Pricing & RGM",
+  "category": "AI Lab",
+  "featured": false,
+  "summary": "An interactive commercial analytics tool to estimate and explore price elasticity across individual products, SKU classifications and portfolios. Experiment with 52 weeks of synthetic retail data or import your own Excel dataset to understand price sensitivity and elasticity stability.",
+  "project_origin": "Independent project",
+  "tags": "Price Elasticity, RGM, Pricing Analytics, Log-log Regression, Decision Science, Commercial Intelligence.",
+  "experiment_url": "https://qurositi.com/elasticity-explorer.html",
+  "status": "Draft"
+}
