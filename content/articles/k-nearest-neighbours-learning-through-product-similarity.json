@@ -1,0 +1,16 @@
+{
+  "title": "K-Nearest Neighbours — Learning Through Product Similarity",
+  "author": "Surajit Gupta",
+  "content_type": "Knowledge Article",
+  "domain": "Data Science & ML",
+  "module": "Machine Learning",
+  "category": "Learnings",
+  "featured": true,
+  "summary": "An interactive learning experience that connects K-Nearest Neighbours (KNN) with real-world retail decisions, including product positioning, Good-Better-Best architecture, pack-price architecture and new SKU price benchmarking.",
+  "body": "<h2>From commercial problems to machine learning</h2><p>How do retailers build a meaningful product and price architecture? When a new product enters an assortment, how do we determine its positioning and an appropriate selling price?</p><p>This interactive learning explorer introduces K-Nearest Neighbours through these practical business challenges.</p><h2>What you will explore</h2><ul><li><p>Good-Better-Best (GBB) and Pack-Price Architecture (PPA)</p></li><li><p>Interactive pricing interventions and commercial warning signals</p></li><li><p>Product similarity and nearest-neighbour selection</p></li><li><p>Distance metrics and feature scaling</p></li><li><p>KNN classification and regression</p></li><li><p>Model validation using MAE, RMSE and classification accuracy</p></li><li><p>Translating model outputs into commercial decisions</p></li></ul><h2>Learn through experimentation</h2><p>Explore four product categories: cordless drills, air filters, laundry detergent and beverages.</p><p>Adjust price gaps, observe commercial warning signals, introduce a new SKU, experiment with model parameters and evaluate the resulting recommendations.</p><h2>Beyond KNN</h2><p>KNN establishes a foundation for similarity-based product positioning and price benchmarking. The next module will introduce Hedonic Regression to explore how individual product attributes contribute to price differentiation.</p><h2>Learning disclaimer</h2><p>Product prices, model datasets, costs and commercial risk thresholds are synthetic and intended for educational purposes. Commercial warning signals are illustrative rather than validated predictions of customer behaviour.</p>",
+  "project_origin": "Independent project",
+  "tags": "KNN, Machine Learning, GBB, PPA, Retail, Pricing, Classification, Regression",
+  "project_status": "Completed",
+  "experiment_url": "https://qurositi.com/knn-learning-explorer.html",
+  "status": "Draft"
+}
