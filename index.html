@@ -1,20 +1,39 @@
 <!doctype html>
 <html lang="en"><head><link rel="icon" type="image/svg+xml" href="favicon.svg"><script src="analytics.js" defer></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Qurositi explores business, data science, artificial intelligence and human decision-making."><title>Qurositi — A living knowledge journal</title><link rel="stylesheet" href="style.css"><script src="entries.js" defer></script><script src="cms.js" defer></script><script src="app.js" defer></script><style>
-/* Qurositi homepage carousel: isolated from existing CMS and article styles. */
-.v3[data-page-view=home] #hero{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:26px 0 24px;align-items:center}
-.qh-philosophy{font:italic 16px/1.4 Georgia,serif;color:var(--muted);margin:17px 0 0}
-.qh-panel{min-width:0}.qh-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}.qh-heading a{font-size:12px;white-space:nowrap}.qh-heading .eyebrow{margin:0!important}
-.qh-carousel{position:relative;border-radius:13px;overflow:hidden;background:#172c2d;color:#fff;box-shadow:0 6px 20px #263a351a;isolation:isolate}
-.qh-slide{display:flex;flex-direction:column;min-width:0;text-decoration:none;color:#fff;background:#172c2d}.qh-slide:hover{color:#fff}.qh-slide:focus-visible{outline:3px solid #c6e1d1!important;outline-offset:-5px!important}
-.qh-image{display:block;aspect-ratio:2.05/1;width:100%;object-fit:contain;background:#e9e9e2;border:0;transition:opacity .25s ease}.qh-image[hidden]{display:none!important}.qh-image-fallback{aspect-ratio:2.05/1;display:grid;place-content:center;background:#e9e9e2;color:#426d59;font:26px Georgia,serif;text-align:center;padding:20px}
-.qh-copy{padding:13px 18px 10px;min-height:136px;display:flex;flex-direction:column;gap:5px}.qh-meta{color:#c4d6ca;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.1px}.qh-title{font:normal clamp(19px,2.05vw,27px)/1.14 Georgia,serif;letter-spacing:-.25px;color:#fff;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.qh-desc{font-size:12px;line-height:1.45;color:#d2dcd8;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.qh-cta{font-size:12px;font-weight:650;color:#fff;margin-top:auto}.qh-slide:hover .qh-cta{text-decoration:underline}
-.qh-controls{display:flex;align-items:center;gap:7px;padding:0 15px 12px}.qh-indicators{display:flex;gap:5px;flex:1;min-width:0}.qh-controls button{background:#ffffff14;border:1px solid #ffffff33;color:white;padding:0;border-radius:7px;min-width:31px;height:30px;display:grid;place-items:center;font:16px system-ui;cursor:pointer}.qh-controls button:hover{background:#ffffff2b;color:#fff}.qh-controls button:focus-visible{outline:2px solid #c6e1d1!important;outline-offset:2px!important}.qh-indicators button{flex:1;min-width:0;height:25px;background:transparent;border:0;position:relative}.qh-indicators button:after{content:"";height:3px;position:absolute;left:0;right:0;top:11px;border-radius:3px;background:#ffffff46}.qh-indicators button[aria-current=true]:after{background:#fff}.qh-counter{font-size:11px;color:#c4d6ca;white-space:nowrap}.qh-loading{padding:25px;color:var(--muted);border:1px dashed var(--line);border-radius:12px;min-height:150px;display:grid;align-content:center;gap:10px}.qh-loading p{margin:0}
-@media(max-width:800px){.v3[data-page-view=home] #hero{grid-template-columns:minmax(0,1fr);gap:21px;padding:22px 0}.qh-panel{width:100%}.qh-title{font-size:24px}.qh-copy{min-height:130px}.qh-image{aspect-ratio:2/1}.qh-philosophy{font-size:14px;margin-top:12px}}
-@media(max-width:480px){.qh-copy{padding:12px 13px 8px;min-height:143px}.qh-title{font-size:21px}.qh-controls{padding-inline:12px}.qh-counter{display:none}.qh-image{aspect-ratio:1.8/1}}
-@media(prefers-reduced-motion:reduce){.qh-image{transition:none}}
+/* Homepage V5 — Option C: compact masthead and horizontal gallery. */
+.v3[data-page-view=home] #hero{display:block;padding:24px 0 22px}
+.qh-masthead{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:clamp(20px,5vw,72px);padding-bottom:22px}
+.qh-masthead .qh-philosophy{font:italic clamp(19px,2.4vw,30px)/1.3 Georgia,serif;margin:0 0 10px;color:var(--ink)}
+.qh-masthead .qh-belief{border-left:1px solid var(--line);padding-left:clamp(20px,3vw,40px)}
+.qh-panel{min-width:0;border-top:1px solid var(--line);padding-top:18px}
+.qh-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px}
+.qh-heading .eyebrow{margin:0!important}.qh-heading a{font-size:13px;white-space:nowrap}
+.qh-heading-right,.qh-controls{display:flex;align-items:center;gap:7px}
+.qh-controls button{display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);cursor:pointer}
+.qh-controls button:hover{border-color:var(--green);color:var(--green)}
+.qh-controls svg{width:16px;height:16px;display:block}
+.qh-counter{font-size:11px;color:var(--muted);white-space:nowrap}
+.qh-gallery{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 8px;overscroll-behavior-inline:contain}
+.qh-gallery::-webkit-scrollbar{display:none}
+.qh-slide{display:flex;flex-direction:column;min-width:0;scroll-snap-align:start;overflow:hidden;border:1px solid var(--line);border-radius:9px;background:#fdfcf8;text-decoration:none;color:var(--ink);transition:border-color .15s}
+.qh-slide:hover{border-color:var(--green);color:var(--ink)}
+.qh-slide:focus-visible{outline-offset:-3px!important}
+.qh-media{position:relative;width:100%;aspect-ratio:1.95/1;background:#e9e9e2;overflow:hidden}
+.qh-image{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
+.qh-image-fallback{position:absolute;inset:0;display:grid;place-items:center;font:25px Georgia,serif;color:var(--green)}
+.qh-copy{padding:12px 15px 14px;display:flex;flex-direction:column;gap:5px;flex:1}
+.qh-meta{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.65px;color:var(--muted)}
+.qh-title{font:normal clamp(17px,1.8vw,24px)/1.16 Georgia,serif;color:var(--ink);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qh-desc{font-size:12px;line-height:1.45;color:var(--muted);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qh-cta{font-size:12px;font-weight:650;color:var(--green);margin-top:auto;padding-top:5px}
+.qh-slide:hover .qh-cta{text-decoration:underline}
+.qh-loading{padding:18px;color:var(--muted);border:1px dashed var(--line);border-radius:8px}.qh-loading p{margin:0}
+@media(max-width:800px){.qh-masthead{grid-template-columns:1fr;gap:10px;padding-bottom:18px}.qh-masthead .qh-belief{border:0;padding:0}.qh-masthead .qh-philosophy{font-size:17px;margin:0}.qh-gallery{grid-auto-columns:calc((100% - 16px)/2)}}
+@media(max-width:520px){.qh-gallery{grid-auto-columns:87%;gap:12px}.qh-copy{padding:10px 12px}.qh-title{font-size:21px}.qh-heading{gap:8px}.qh-heading-right{gap:6px}.qh-heading a{font-size:11px}.qh-counter{display:none}.qh-controls button{width:30px;height:30px}.qh-masthead .qh-belief .muted{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.qh-slide{transition:none}}
 </style></head>
 <body class="v3"><header><a class="brand" href="index.html"><span class="brand-q">Q</span>urositi.</a><nav aria-label="Main navigation"><a href="index.html" data-view="home">Home</a><a href="index.html?view=perspectives" data-view="perspectives">Perspectives</a><a href="index.html?view=knowledge" data-view="knowledge">Knowledge Library</a><a href="index.html?view=solutions" data-view="solutions">Applied Solutions</a><a href="index.html?view=experiments" data-view="experiments">Experimentation Lab</a><a href="index.html?view=about" data-view="about">About</a></nav><span class="header-author">By Surajit Gupta</span></header>
-<main id="home"><section class="hero" id="hero"><div><p class="eyebrow">A LIVING KNOWLEDGE JOURNAL</p><h1 class="wordmark"><span class="big-q">Q</span><span>urositi<span class="dot">.</span></span></h1><h2 class="tagline">It all starts with a question.</h2><p class="intro">Exploring the intersection of business, data science, artificial intelligence and human decision-making. Learning in public, experimenting with possibilities and sharing the journey.</p><a class="primary" href="index.html?view=solutions">Explore applied solutions →</a> <a class="quiet-link" href="index.html?view=journal">Browse the journal</a><p class="qh-philosophy">“What if we asked one more question?”</p><p class="muted" style="margin:5px 0 0">Learn → Question → Build → Share</p></div><div class="qh-panel" id="qh-panel" role="region" aria-label="Latest from Qurositi" aria-roledescription="carousel"><div class="qh-heading"><p class="eyebrow">LATEST FROM QUROSITI</p><a href="index.html?view=journal">Explore all →</a></div><div class="qh-loading" id="qh-loading"><p>Loading published projects…</p><a href="index.html?view=experiments">Explore the Experimentation Lab →</a></div><div class="qh-carousel" id="qh-carousel" hidden><a class="qh-slide" id="qh-slide" href="index.html?view=journal"><img id="qh-image" class="qh-image" alt="" decoding="async"><div id="qh-image-fallback" class="qh-image-fallback" hidden>Qurositi.</div><div class="qh-copy"><span id="qh-meta" class="qh-meta"></span><h3 id="qh-title" class="qh-title"></h3><p id="qh-desc" class="qh-desc"></p><span id="qh-cta" class="qh-cta"></span></div></a><div class="qh-controls"><div id="qh-indicators" class="qh-indicators" role="group" aria-label="Choose a featured project"></div><span id="qh-counter" class="qh-counter"></span><button id="qh-pause" type="button" aria-label="Pause automatic rotation" title="Pause automatic rotation">Ⅱ</button><button id="qh-prev" type="button" aria-label="Previous project" title="Previous project">‹</button><button id="qh-next" type="button" aria-label="Next project" title="Next project">›</button></div><span id="qh-status" class="muted" role="status" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"></span></div></div></section>
+<main id="home"><section class="hero" id="hero"><div class="qh-masthead"><div><p class="eyebrow">A LIVING KNOWLEDGE JOURNAL</p><h1 class="wordmark"><span class="big-q">Q</span><span>urositi<span class="dot">.</span></span></h1><h2 class="tagline">It all starts with a question.</h2><p class="intro">Exploring the intersection of business, data science, artificial intelligence and human decision-making. Learning in public, experimenting with possibilities and sharing the journey.</p><a class="primary" href="index.html?view=solutions">Explore applied solutions →</a> <a class="quiet-link" href="index.html?view=journal">Browse the journal</a></div><div class="qh-belief"><p class="qh-philosophy">“What if we asked one more question?”</p><p class="muted" style="margin:5px 0 0">Learn → Question → Build → Share</p></div></div><div class="qh-panel" id="qh-panel" role="region" aria-label="Latest from Qurositi" aria-roledescription="carousel"><div class="qh-heading"><p class="eyebrow">LATEST FROM QUROSITI</p><div class="qh-heading-right"><a href="index.html?view=journal">Explore all →</a><div class="qh-controls" id="qh-controls" hidden><span id="qh-counter" class="qh-counter"></span><button id="qh-pause" type="button" aria-label="Pause automatic rotation" title="Pause automatic rotation"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></button><button id="qh-prev" type="button" aria-label="Previous project" title="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button id="qh-next" type="button" aria-label="Next project" title="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div></div><div class="qh-loading" id="qh-loading"><p>Loading published projects…</p><a href="index.html?view=experiments">Explore the Experimentation Lab →</a></div><div class="qh-gallery" id="qh-gallery" hidden aria-label="Featured projects"></div><span id="qh-status" role="status" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"></span></div></section>
 <section id="discover" class="v3-section"><p class="eyebrow">EXPLORE BY INTEREST</p><h2>Follow your curiosity.</h2><div id="topic-cards" class="topic-grid"></div></section>
 <section id="featured" class="v3-section"><div class="sectionhead"><div><p class="eyebrow">FROM THE LAB & FIELD</p><h2>Featured work</h2></div><a href="index.html?view=journal">Explore all entries →</a></div><div id="featured-cards" class="cards"></div></section>
 <section id="entries" class="v3-section"><div class="sectionhead"><div><p id="collection-label" class="eyebrow">THE COLLECTION</p><h2 id="collection-title">Explore the journal</h2><p id="collection-description" class="collection-description">Discover published ideas, learning notes, experiments and projects.</p></div><input id="search" type="search" placeholder="Search ideas, topics, projects…" aria-label="Search entries"></div><div id="type-filters" class="filters" aria-label="Filter by content type"></div><div id="filters" class="filters" aria-label="Filter by domain"></div><p id="count" class="muted" aria-live="polite"></p><div id="cards" class="cards"></div></section>
@@ -48,45 +67,59 @@
       slides = order.filter(a => a && !seen.has(a.slug) && seen.add(a.slug)).slice(0,7).map(a=>({ ...a, image:coverFor(a) }));
     } catch { fail(); return; }
     if (!slides.length) { fail(); return; }
-    loading.hidden = true; $('carousel').hidden = false;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-    let active=0, paused=reduce.matches, hovered=false, focused=false, timer=null, startX=null, suppressClick=false;
-    const stop = () => { if(timer!==null) clearInterval(timer); timer=null; };
-    const run = () => { stop(); if(!paused&&!hovered&&!focused&&!document.hidden&&slides.length>1) timer=setInterval(()=>show(active+1,false),8000); };
-    const updatePause = () => { $('pause').textContent=paused?'▶':'Ⅱ'; $('pause').setAttribute('aria-label',paused?'Resume automatic rotation':'Pause automatic rotation'); $('pause').title=paused?'Resume automatic rotation':'Pause automatic rotation'; };
-    const indicators=$('indicators');
-    slides.forEach((a,i)=>{ const button=document.createElement('button'); button.type='button'; button.setAttribute('aria-label','Show '+a.title); button.addEventListener('click',()=>{show(i,true);run();}); indicators.append(button); });
-    function show(index,announce) {
-      active=(index+slides.length)%slides.length;
-      const a=slides[active],img=$('image');
-      img.hidden=false; $('image-fallback').hidden=true;
-      img.onerror=()=>{img.hidden=true;$('image-fallback').hidden=false;};
-      img.src=a.image; img.alt='';
-      const type=a.content_type || 'Published work';
-      $('meta').textContent=[type,a.domain].filter(Boolean).join(' · ');
-      $('title').textContent=a.title.replace(/^\s*\d+\.\s*/,'');
-      $('desc').textContent=a.summary||'';
-      // Send experiments straight to the simulator; articles and applied solutions open their CMS entry.
-      const destination=(type==='Experiment' ? cms.url(a.experiment_url,true) : '') || (a.slug===selected[0] ? cms.url(a.experiment_url,true) : '') || 'article.html?entry='+encodeURIComponent(a.slug);
-      $('slide').href=destination;
-      $('cta').textContent=type==='Experiment'||a.slug===selected[0]?'Explore experiment →':type==='Applied Solution'?'View project →':'Read article →';
-      $('counter').textContent=(active+1)+' / '+slides.length;
-      [...indicators.children].forEach((b,i)=>b.setAttribute('aria-current',String(i===active)));
-      if(announce) $('status').textContent='Project '+(active+1)+' of '+slides.length+': '+a.title;
-    }
-    $('prev').addEventListener('click',()=>{show(active-1,true);run();});
-    $('next').addEventListener('click',()=>{show(active+1,true);run();});
+
+    loading.hidden=true;
+    const gallery=$('gallery'),controls=$('controls');
+    gallery.hidden=false;controls.hidden=false;
+    const make=(tag,cls,value)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(value!==undefined)node.textContent=value;return node;};
+    slides.forEach((a,i)=>{
+      const type=a.content_type||'Published work';
+      const experiment=type==='Experiment'||a.slug===selected[0];
+      const card=make('a','qh-slide');
+      card.href=(experiment?cms.url(a.experiment_url,true):'')||'article.html?entry='+encodeURIComponent(a.slug);
+      const media=make('div','qh-media'),img=make('img','qh-image'),fallback=make('div','qh-image-fallback','Qurositi.');
+      img.alt='';img.decoding='async';img.loading=i<3?'eager':'lazy';fallback.hidden=true;
+      img.onerror=()=>{img.hidden=true;fallback.hidden=false;};img.src=a.image;
+      media.append(img,fallback);
+      const copy=make('div','qh-copy');
+      copy.append(make('span','qh-meta',[type,a.domain].filter(Boolean).join(' · ')),make('h3','qh-title',a.title.replace(/^\s*\d+\.\s*/,'')),make('p','qh-desc',a.summary||''),make('span','qh-cta',experiment?'Explore experiment →':type==='Applied Solution'?'View project →':'Read article →'));
+      card.append(media,copy);gallery.append(card);
+    });
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+    let paused=reduce.matches,hovered=false,focused=false,timer=null,touching=false;
+    const step=()=>gallery.children[1]?gallery.children[1].offsetLeft-gallery.children[0].offsetLeft:gallery.clientWidth;
+    const max=()=>Math.max(0,gallery.scrollWidth-gallery.clientWidth);
+    const update=()=>{
+      const s=step()||1,first=Math.min(slides.length-1,Math.round(gallery.scrollLeft/s));
+      const visible=Math.max(1,Math.round(gallery.clientWidth/s));
+      $('counter').textContent=(first+1)+'–'+Math.min(slides.length,first+visible)+' / '+slides.length;
+      controls.hidden=max()<3;
+    };
+    const stop=()=>{if(timer!==null)clearInterval(timer);timer=null;};
+    const move=(direction,announce=false)=>{
+      const s=step()||1,limit=max();if(limit<3)return;
+      const x=gallery.scrollLeft;
+      const target=direction>0?(x>=limit-4?0:Math.min(limit,(Math.round(x/s)+1)*s)):(x<=4?limit:Math.max(0,(Math.ceil(x/s)-1)*s));
+      gallery.scrollTo({left:target,behavior:reduce.matches?'instant':'smooth'});
+      if(announce)$('status').textContent='Showing projects from '+(Math.min(slides.length-1,Math.round(target/s))+1)+' of '+slides.length;
+    };
+    const run=()=>{stop();if(!paused&&!hovered&&!focused&&!touching&&!document.hidden&&max()>3)timer=setInterval(()=>move(1),8000);};
+    const updatePause=()=>{const b=$('pause');b.innerHTML=paused?"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5v14l11-7z\"/></svg>":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/></svg>";b.setAttribute('aria-label',paused?'Resume automatic rotation':'Pause automatic rotation');b.title=b.getAttribute('aria-label');};
+    $('prev').addEventListener('click',()=>{move(-1,true);run();});
+    $('next').addEventListener('click',()=>{move(1,true);run();});
     $('pause').addEventListener('click',()=>{paused=!paused;updatePause();run();});
-    panel.addEventListener('mouseenter',()=>{hovered=true;stop();});panel.addEventListener('mouseleave',()=>{hovered=false;run();});
-    panel.addEventListener('focusin',()=>{focused=true;stop();});panel.addEventListener('focusout',e=>{if(!panel.contains(e.relatedTarget)){focused=false;run();}});
-    panel.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(active+(e.key==='ArrowLeft'?-1:1),true);run();}});
-    $('slide').addEventListener('touchstart',e=>{startX=e.touches[0].clientX;suppressClick=false;stop();},{passive:true});
-    $('slide').addEventListener('touchend',e=>{if(startX!==null){const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45){suppressClick=true;show(active+(dx<0?1:-1),true);}startX=null;}run();},{passive:true});
-    $('slide').addEventListener('click',e=>{if(suppressClick){e.preventDefault();suppressClick=false;}});
+    panel.addEventListener('mouseenter',()=>{hovered=true;stop();});
+    panel.addEventListener('mouseleave',()=>{hovered=false;run();});
+    panel.addEventListener('focusin',()=>{focused=true;stop();});
+    panel.addEventListener('focusout',e=>{if(!panel.contains(e.relatedTarget)){focused=false;run();}});
+    panel.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1,true);}});
+    gallery.addEventListener('scroll',update,{passive:true});
+    gallery.addEventListener('touchstart',()=>{touching=true;stop();},{passive:true});
+    for(const ev of ['touchend','touchcancel'])gallery.addEventListener(ev,()=>{touching=false;run();},{passive:true});
     document.addEventListener('visibilitychange',run);
     reduce.addEventListener('change',e=>{paused=e.matches;updatePause();run();});
-    if(slides.length===1){$('prev').hidden=true;$('next').hidden=true;$('pause').hidden=true;}
-    show(0,false);updatePause();run();
+    window.addEventListener('resize',()=>{update();run();});
+    updatePause();update();run();
   };
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
 })();
