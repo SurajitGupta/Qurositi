@@ -23,7 +23,7 @@
 <section class="auth-screen" id="authScreen" aria-labelledby="authTitle">
   <div class="auth-card">
     <div class="brand"><div class="brand-mark"><span></span><i></i></div><div><strong>we<span>screen</span></strong><small>Health companion</small></div></div>
-    <div class="auth-intro"><h1 id="authTitle">Welcome to WeScreen</h1><p>Enter your email address to receive a one-time sign-in code.</p></div>
+    <div class="auth-intro"><h1 id="authTitle">Welcome to WeScreen</h1><p id="authIntro">Enter your email address to receive a one-time sign-in code.</p></div>
     <form id="authSend" autocomplete="on">
       <div class="field"><label id="identifierLabel" for="identifier">Email address</label><input id="identifier" name="identifier" type="email" autocomplete="email" required placeholder="name@example.com"></div>
       <button id="sendOtp" class="primary auth-btn" type="submit">Send OTP</button>
@@ -33,6 +33,12 @@
       <div class="field"><label for="otp">One-time code</label><input id="otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" minlength="6" pattern="[0-9]{6}" placeholder="Enter 6-digit code" required></div>
       <button id="verifyOtp" class="primary auth-btn" type="submit">Verify and sign in</button>
       <div class="auth-links"><button type="button" id="changeIdentifier">Change email address</button><button type="button" id="resendOtp" disabled>Resend code</button></div>
+    </form>
+    <form id="authProfile" hidden autocomplete="on">
+      <div class="field"><label for="onboardName">Display name or nickname</label><input id="onboardName" name="onboardName" type="text" maxlength="60" autocomplete="nickname" placeholder="Enter your name" required></div>
+      <button class="primary auth-btn" type="submit">Continue to dashboard</button>
+      <div class="auth-links"><button type="button" id="onboardSignOut">Sign out</button></div>
+      <p class="auth-privacy">Your name is saved only on this browser and can be changed in Profile.</p>
     </form>
     <p id="authStatus" class="auth-message" role="status" aria-live="polite"></p>
     <p class="auth-privacy">Sign-in is remembered on this browser for up to 30 days. Fictional sample data only; never enter actual medical information.</p>
@@ -99,7 +105,7 @@ const markers=[
 ];
 const navigation=[['overview','Overview','home'],['trends','Trends','trends'],['samples','Samples','flask'],['profile','Profile','profile']];
 const $=q=>document.querySelector(q);
-const state={name:'Demo member',demoDay:0,marker:'glucose',range:7,busy:false,history:[],page:'overview',lastEvent:'No new demonstration samples yet.'};
+const state={name:'Demo member',profileCompleted:false,demoDay:0,marker:'glucose',range:7,busy:false,history:[],page:'overview',lastEvent:'No new demonstration samples yet.'};
 let base=new Date();base.setHours(8,12,0,0);
 const dateAt=days=>{const d=new Date(base);d.setDate(d.getDate()+days);return d};
 const dformat=(d,opts)=>new Intl.DateTimeFormat('en-IN',opts).format(d);
@@ -125,12 +131,13 @@ function restoreDemo(){
      base=savedBase;state.history=readings;state.demoDay=saved.demoDay;
    }
    state.name=cleanName(saved.name)||'Demo member';
+   state.profileCompleted=Boolean(cleanName(saved.name)&&(saved.profileCompleted===true||state.name!=='Demo member'));
    if(typeof saved.lastEvent==='string'&&saved.lastEvent.length<=220)state.lastEvent=saved.lastEvent;
  }catch(err){storageAvailable=false}
 }
 function persistDemo(){
  try{
-   localStorage.setItem(STORAGE_KEY,JSON.stringify({base:base.toISOString(),name:state.name,demoDay:state.demoDay,history:state.history.slice(-365),lastEvent:state.lastEvent}));
+   localStorage.setItem(STORAGE_KEY,JSON.stringify({base:base.toISOString(),name:state.name,profileCompleted:state.profileCompleted,demoDay:state.demoDay,history:state.history.slice(-365),lastEvent:state.lastEvent}));
    storageAvailable=true;
  }catch(err){storageAvailable=false}
 }
@@ -154,7 +161,7 @@ const trends=()=>{
  return heading('Biomarker trends','Review example readings across time.')+'<div class="detail-grid"><section class="panel trend-panel"><div class="row-wrap"><select class="trend-select" id="markerSelect" aria-label="Select biomarker">'+markers.map(x=>'<option value="'+x.id+'" '+(m.id===x.id?'selected':'')+'>'+x.name+'</option>').join('')+'</select><div class="tab-group" aria-label="Trend range"><button data-range="7" class="'+(state.range===7?'active':'')+'">7D</button><button data-range="30" class="'+(state.range===30?'active':'')+'">30D</button></div></div><div style="margin-top:24px" class="meta-line">Latest simulated reading</div><div class="value-line" style="margin:5px 0 7px"><span class="large-value">'+fmt(m,val)+'</span><span class="unit">'+(m.unit||'')+'</span></div><div class="marker-status '+(changed(m)?'changed':'')+'">'+icon(changed(m)?'trends':'check')+(changed(m)?'Changed since last reading':'Unchanged since last reading')+'</div><div class="chart-wrap"><canvas id="trendChart" role="img" aria-label="'+m.name+' trend for last '+state.range+' days"></canvas></div><p class="note">Example values, not clinically validated. No reference or diagnostic ranges are applied.</p></section><section class="panel"><div class="panel-title"><h2>About this marker</h2><span class="marker-icon '+m.color+'">'+icon(m.icon)+'</span></div><p class="note">'+m.about+'</p><div style="margin-top:22px" class="panel-title"><h2>Reading history</h2><span class="muted" style="font-size:12px">'+histories.length+' results</span></div><div style="max-height:330px;overflow:auto">'+histories.map(h=>'<div class="history-row"><div><b>'+shortDay(h.date)+'</b><small>Accepted · demo</small></div><b>'+fmt(m,h.values[m.id])+' '+(m.unit||'')+'</b></div>').join('')+'</div></section></div><section class="section"><div class="section-heading"><h2>Explore markers</h2></div><div class="marker-grid">'+markers.map(markerHtml).join('')+'</div></section>';
 };
 const samples=()=>heading('Sample history','Explore simulated results and add another example reading.')+'<section class="panel sample-panel"><div class="panel-title"><h2>Example records</h2><span class="pill neutral">'+state.history.length+' samples</span></div><p class="note">Add a fictional reading on the next demo day to see how the trends update.</p><button class="primary" data-action="simulate">'+icon('sync')+'Add simulated result</button><p class="note">'+escapeHtml(state.lastEvent)+'</p></section><section class="panel section"><div class="panel-title"><h2>Recent results</h2></div>'+state.history.slice(-12).reverse().map(h=>'<div class="history-row"><div><b>'+fullDay(h.date)+'</b><small>Fictional sample</small></div><span class="pill neutral">10 markers</span></div>').join('')+'</section>';
-const profile=()=>heading('Profile & privacy','Personalize your demo experience.')+'<section class="panel"><div class="sample-id"><div class="profile-icon iconbutton" style="width:52px;height:52px">'+escapeHtml(initials())+'</div><div style="min-width:0;overflow-wrap:anywhere"><strong>'+escapeHtml(state.name)+'</strong><small>Display name · fictional readings</small></div></div><form id="profileForm" class="name-form"><div class="field"><label for="displayName">Display name or nickname</label><input id="displayName" name="displayName" type="text" maxlength="60" autocomplete="off" placeholder="Enter a display name" value="'+escapeHtml(state.name==='Demo member'?'':state.name)+'"></div><button class="primary" type="submit">Save name</button></form><div class="local-data"><h3>Local demo data</h3><p>'+(storageAvailable?'Your display name and simulated readings are stored on this browser and retained after refresh. They are not uploaded or synced to a server.':'Browser storage is unavailable. Changes may be lost on refresh.')+' Do not enter real health data.</p><button class="secondary" style="margin-top:12px" data-action="reset">Clear local demo data</button></div></section><section class="notice section">'+icon('shield')+'<div><strong>Private to this browser</strong><br>This demonstration does not store medical records, connect to equipment, diagnose conditions or share your data with other people.</div></section>';
+const profile=()=>heading('Profile & privacy','Personalize your demo experience.')+'<section class="panel"><div class="sample-id"><div class="profile-icon iconbutton" style="width:52px;height:52px">'+escapeHtml(initials())+'</div><div style="min-width:0;overflow-wrap:anywhere"><strong>'+escapeHtml(state.name)+'</strong><small>Display name · fictional readings</small></div></div><form id="profileForm" class="name-form"><div class="field"><label for="displayName">Display name or nickname</label><input id="displayName" name="displayName" type="text" maxlength="60" autocomplete="off" placeholder="Enter a display name" required value="'+escapeHtml(state.profileCompleted?state.name:'')+'"></div><button class="primary" type="submit">Save name</button></form><div class="local-data"><h3>Local demo data</h3><p>'+(storageAvailable?'Your display name and simulated readings are stored on this browser and retained after refresh. They are not uploaded or synced to a server.':'Browser storage is unavailable. Changes may be lost on refresh.')+' Do not enter real health data.</p><button class="secondary" style="margin-top:12px" data-action="reset">Clear local demo data</button></div></section><section class="notice section">'+icon('shield')+'<div><strong>Private to this browser</strong><br>This demonstration does not store medical records, connect to equipment, diagnose conditions or share your data with other people.</div></section>';
 function render(){
  if(!STORAGE_KEY)return;
  persistDemo();$('.top-actions .profile-icon').textContent=initials();
@@ -205,7 +212,7 @@ document.addEventListener('click',e=>{
  case 'confirm-reset':try{localStorage.removeItem(STORAGE_KEY)}catch(err){}location.reload();break;
  }
 });
-document.addEventListener('submit',e=>{if(e.target.id==='profileForm'){e.preventDefault();state.name=cleanName($('#displayName').value)||'Demo member';render();toast(storageAvailable?'Display name saved on this browser.':'Display name saved for this session only.')}});
+document.addEventListener('submit',e=>{if(e.target.id==='profileForm'){e.preventDefault();const name=cleanName($('#displayName').value);if(!name){toast('Please enter a display name.');return}state.name=name;state.profileCompleted=true;render();toast(storageAvailable?'Display name saved on this browser.':'Display name saved for this session only.')}});
 document.addEventListener('change',e=>{if(e.target.id==='markerSelect'){state.marker=e.target.value;render()}});
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
@@ -213,14 +220,22 @@ window.addEventListener('hashchange',()=>{const p=location.hash.slice(1);if(p&&n
 window.addEventListener('resize',()=>{if(STORAGE_KEY&&state.page==='trends')drawChart()});
 window.startWeScreen = function(userId){
   STORAGE_KEY='wescreen-demo-user-v1:'+userId;
-  state.name='Demo member';state.demoDay=0;state.marker='glucose';state.range=7;state.history=[];state.page='overview';state.lastEvent='No new demonstration samples yet.';
+  state.name='Demo member';state.profileCompleted=false;state.demoDay=0;state.marker='glucose';state.range=7;state.history=[];state.page='overview';state.lastEvent='No new demonstration samples yet.';
   base=new Date();base.setHours(8,12,0,0);storageAvailable=true;
   for(let i=-30;i<0;i++)state.history.push({date:dateAt(i),values:valuesFor(i)});
   restoreDemo();
-  const first=location.hash.slice(1);go(navigation.some(n=>n[0]===first)?first:'overview',false);
+  return state.profileCompleted;
+};
+window.completeWeScreenProfile=function(value){
+  const name=cleanName(value);if(!STORAGE_KEY||!name)return false;
+  state.name=name;state.profileCompleted=true;persistDemo();return true;
+};
+window.openWeScreenDashboard=function(firstVisit=false){
+  if(!STORAGE_KEY||!state.profileCompleted)return;
+  const first=location.hash.slice(1);go(!firstVisit&&navigation.some(n=>n[0]===first)?first:'overview',false);
 };
 window.lockWeScreen=function(){
-  STORAGE_KEY='';state.name='Demo member';state.history=[];state.page='overview';
+  STORAGE_KEY='';state.name='Demo member';state.profileCompleted=false;state.history=[];state.page='overview';
   closeModal();$('#app').innerHTML='';$('#desktopNav').innerHTML='';$('#mobileNav').innerHTML='';$('.top-actions .profile-icon').textContent='DM';
 };
 
@@ -231,7 +246,7 @@ window.lockWeScreen=function(){
 (() => {
   const el=id=>document.getElementById(id);
   const screen=el('authScreen'), shell=el('dashboardShell'), mobileNav=el('mobileNav');
-  const form=el('authSend'), verifyForm=el('authVerify');
+  const form=el('authSend'), verifyForm=el('authVerify'), profileForm=el('authProfile'), onboardName=el('onboardName');
   const identifier=el('identifier'), otp=el('otp'), status=el('authStatus');
   const send=el('sendOtp'), verify=el('verifyOtp'), resend=el('resendOtp');
   const signOut=el('signOut');
@@ -242,7 +257,7 @@ window.lockWeScreen=function(){
   const credentials=()=>({email:destination});
   const lock=(message='')=>{
     activeId=null;window.lockWeScreen();shell.hidden=true;mobileNav.hidden=true;screen.hidden=false;
-    if(message)showStatus(message,true);
+    resetForm();if(message)showStatus(message,true);
   };
   const localMarker=()=>{try{return JSON.parse(localStorage.getItem(REMEMBER_KEY)||'null')}catch{return null}};
   const remember=(uid,start)=>{try{localStorage.setItem(REMEMBER_KEY,JSON.stringify({uid,start}))}catch{}};
@@ -250,10 +265,28 @@ window.lockWeScreen=function(){
   function showDashboard(session,start){
     if(!session?.user?.id)return;
     sessionStart=start;activeId=session.user.id;remember(activeId,start);
-    screen.hidden=true;shell.hidden=false;mobileNav.hidden=false;
-    window.startWeScreen(activeId);
+    const ready=window.startWeScreen(activeId);
+    if(ready)revealDashboard();
+    else {
+      shell.hidden=true;mobileNav.hidden=true;screen.hidden=false;
+      form.hidden=true;verifyForm.hidden=true;profileForm.hidden=false;
+      el('authTitle').textContent='Set up your profile';
+      el('authIntro').textContent='What would you like us to call you?';
+      showStatus('');onboardName.value='';onboardName.focus();
+    }
     scheduleExpiry();
   }
+  function revealDashboard(firstVisit=false){
+    profileForm.hidden=true;screen.hidden=true;shell.hidden=false;mobileNav.hidden=false;
+    window.openWeScreenDashboard(firstVisit);
+  }
+  profileForm.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!activeId||Date.now()-sessionStart>=MAX_AGE){void exit('Please sign in again.');return}
+    if(!window.completeWeScreenProfile(onboardName.value)){showStatus('Please enter a display name.',true);onboardName.focus();return}
+    onboardName.value='';showStatus('');revealDashboard(true);
+  });
+  el('onboardSignOut').addEventListener('click',()=>void exit());
   function scheduleExpiry(){
     clearTimeout(expiryTimer);
     const remaining=MAX_AGE-(Date.now()-sessionStart);
@@ -264,12 +297,11 @@ window.lockWeScreen=function(){
     // Clear the local UI first; the provider revokes the local session.
     clearTimeout(expiryTimer);
     forget();lock(message);
-    resetForm();
-    if(message)showStatus(message,true);
     if(client){try{const {error}=await client.auth.signOut({scope:'local'});if(error)showStatus('Signed out of this screen; network sign-out could not be confirmed.',true)}catch{showStatus('Signed out of this screen; network sign-out could not be confirmed.',true)}}
   }
   function resetForm(){
-    verifyForm.hidden=true;form.hidden=false;otp.value='';destination='';showStatus('');
+    verifyForm.hidden=true;profileForm.hidden=true;form.hidden=false;otp.value='';onboardName.value='';destination='';
+    el('authTitle').textContent='Welcome to WeScreen';el('authIntro').textContent='Enter your email address to receive a one-time sign-in code.';showStatus('');
   }
   function disableBusy(value){busy=value;send.disabled=value||!client;verify.disabled=value;updateResend()}
   function updateResend(){
@@ -326,7 +358,7 @@ window.lockWeScreen=function(){
       if(error)throw error;
       if(session&&marker?.uid===session.user.id&&Number.isFinite(marker.start)&&Date.now()>=marker.start&&Date.now()-marker.start<MAX_AGE)showDashboard(session,marker.start);
       else if(session)await exit('Please verify your sign-in again.');
-      client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'&&activeId){forget();lock('Please sign in again.');resetForm()}});
+      client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'&&activeId){forget();lock('Please sign in again.')}});
       // Check other open tabs and enforce the local remembered-login deadline.
       window.addEventListener('storage',e=>{if(e.key===REMEMBER_KEY&&activeId&&!localMarker())lock('Please sign in again.')});
     }catch{client=null;showStatus('Authentication is temporarily unavailable. Please try again later.',true)}
