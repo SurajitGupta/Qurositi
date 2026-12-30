@@ -15,11 +15,30 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .name-form{margin:18px 0 10px;display:flex;align-items:flex-end;gap:10px}.name-form .field{flex:1;margin:0;min-width:0}.name-form .field input{min-height:46px;background:#f9fcfb}.name-form .primary{flex:none}.local-data{margin-top:20px;border-top:1px solid var(--border);padding-top:18px}.local-data h3{font-size:16px}.local-data p{font-size:14px;color:var(--muted);margin-top:7px}.eyebrow{overflow-wrap:anywhere}.profile-icon{overflow:hidden}.name-form input{font-size:16px}
 @media(max-width:410px){.name-form{flex-direction:column;align-items:stretch}.name-form .primary{width:100%}}
+[hidden]{display:none!important}.auth-screen{min-height:100dvh;display:grid;place-items:center;padding:26px;background:radial-gradient(ellipse at 25% 10%,#d3ebe5 0,transparent 53%),linear-gradient(130deg,#f4f8f7,#e3efec)}.auth-card{width:min(100%,440px);background:#fff;border:1px solid var(--border);border-radius:25px;box-shadow:0 16px 70px #183b3616;padding:34px}.auth-card .brand{padding:0}.auth-intro{margin:30px 0 20px}.auth-intro h1{font-size:28px;letter-spacing:-.85px;margin-bottom:6px}.auth-intro p,.auth-sent{font-size:14px;color:var(--muted)}.auth-btn{width:100%;justify-content:center;margin-top:2px}.auth-card input{font-size:16px;min-height:48px}.auth-sent{margin:0 0 17px;overflow-wrap:anywhere}.auth-links{display:flex;gap:12px;justify-content:space-between;margin-top:14px}.auth-links button{background:none;border:none;padding:8px 0;color:var(--teal);font-size:12px;font-weight:650}.auth-message{font-size:13px;line-height:1.5;color:#526c63;margin-top:14px;min-height:20px}.auth-message.error{color:#a34b39}.auth-privacy{border-top:1px solid var(--border);padding-top:16px;margin-top:18px;font-size:12px;color:var(--muted)}.logout-btn{font-size:12px;padding:9px 12px;white-space:nowrap}@media(max-width:500px){.auth-card{padding:24px}.logout-btn{padding:7px 8px;font-size:11px}.top-actions .demo-chip{display:none}.auth-screen{padding:16px}} 
 
 </style>
 </head>
 <body>
-<div class="shell">
+<section class="auth-screen" id="authScreen" aria-labelledby="authTitle">
+  <div class="auth-card">
+    <div class="brand"><div class="brand-mark"><span></span><i></i></div><div><strong>we<span>screen</span></strong><small>Health companion</small></div></div>
+    <div class="auth-intro"><h1 id="authTitle">Welcome to WeScreen</h1><p>Enter your email address to receive a one-time sign-in code.</p></div>
+    <form id="authSend" autocomplete="on">
+      <div class="field"><label id="identifierLabel" for="identifier">Email address</label><input id="identifier" name="identifier" type="email" autocomplete="email" required placeholder="name@example.com"></div>
+      <button id="sendOtp" class="primary auth-btn" type="submit">Send OTP</button>
+    </form>
+    <form id="authVerify" hidden autocomplete="off">
+      <p class="auth-sent" id="authSent"></p>
+      <div class="field"><label for="otp">One-time code</label><input id="otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" minlength="6" pattern="[0-9]{6}" placeholder="Enter 6-digit code" required></div>
+      <button id="verifyOtp" class="primary auth-btn" type="submit">Verify and sign in</button>
+      <div class="auth-links"><button type="button" id="changeIdentifier">Change email address</button><button type="button" id="resendOtp" disabled>Resend code</button></div>
+    </form>
+    <p id="authStatus" class="auth-message" role="status" aria-live="polite"></p>
+    <p class="auth-privacy">Sign-in is remembered on this browser for up to 30 days. Fictional sample data only; never enter actual medical information.</p>
+  </div>
+</section>
+<div class="shell" id="dashboardShell" hidden>
   <aside class="sidebar">
     <a class="brand" href="#overview" aria-label="WeScreen overview">
       <div class="brand-mark"><span></span><i></i></div>
@@ -35,13 +54,13 @@
     <header class="topbar">
       <a class="mobile-brand brand" href="#overview" aria-label="WeScreen overview"><div class="brand-mark"><span></span><i></i></div><strong>we<span>screen</span></strong></a>
       <span class="top-title" id="topTitle">Overview</span>
-      <div class="top-actions"><span class="demo-chip">DEMO DATA</span><button class="iconbutton profile-icon" data-go="profile" aria-label="Open profile">DM</button></div>
+      <div class="top-actions"><span class="demo-chip">DEMO DATA</span><button type="button" id="signOut" class="secondary logout-btn">Sign out</button><button class="iconbutton profile-icon" data-go="profile" aria-label="Open profile">DM</button></div>
     </header>
     <div id="app" tabindex="-1"></div>
     <footer class="footer">WeScreen · Fictional data only. Not intended for diagnosis or medical record storage.</footer>
   </main>
 </div>
-<nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation"></nav>
+<nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation" hidden></nav>
 <div id="modal" class="overlay" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -90,7 +109,7 @@ const time=d=>dformat(d,{hour:'numeric',minute:'2-digit',hour12:true});
 const dayKey=d=>d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();
 const valuesFor=i=>({glucose:[0.4,0.5,0.5,0.6,0.5,0.5,0.5][((i%7)+7)%7],protein:i===-1?'Trace':'Negative',sg:[1.018,1.019,1.017,1.018,1.018,1.018,1.018][((i%7)+7)%7],ph:[6.3,6.2,6.4,6.2,6.3,6.2,6.4][((i%7)+7)%7],ketones:'Negative',leukocytes:'Negative',nitrite:'Negative',blood:'Negative',bilirubin:'Negative',urobilinogen:'Not raised'});
 for(let i=-30;i<0;i++)state.history.push({date:dateAt(i),values:valuesFor(i)});
-const STORAGE_KEY='wescreen-public-demo-local-v1';
+let STORAGE_KEY='';
 let storageAvailable=true;
 const cleanName=x=>typeof x==='string'?x.trim().replace(/\s+/g,' ').slice(0,60):'';
 const escapeHtml=x=>String(x).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -115,8 +134,6 @@ function persistDemo(){
    storageAvailable=true;
  }catch(err){storageAvailable=false}
 }
-restoreDemo();
-
 const latest=()=>state.history.at(-1);
 const previous=()=>state.history.at(-2);
 const currentDay=()=>dateAt(state.demoDay);
@@ -139,12 +156,13 @@ const trends=()=>{
 const samples=()=>heading('Sample history','Explore simulated results and add another example reading.')+'<section class="panel sample-panel"><div class="panel-title"><h2>Example records</h2><span class="pill neutral">'+state.history.length+' samples</span></div><p class="note">Add a fictional reading on the next demo day to see how the trends update.</p><button class="primary" data-action="simulate">'+icon('sync')+'Add simulated result</button><p class="note">'+escapeHtml(state.lastEvent)+'</p></section><section class="panel section"><div class="panel-title"><h2>Recent results</h2></div>'+state.history.slice(-12).reverse().map(h=>'<div class="history-row"><div><b>'+fullDay(h.date)+'</b><small>Fictional sample</small></div><span class="pill neutral">10 markers</span></div>').join('')+'</section>';
 const profile=()=>heading('Profile & privacy','Personalize your demo experience.')+'<section class="panel"><div class="sample-id"><div class="profile-icon iconbutton" style="width:52px;height:52px">'+escapeHtml(initials())+'</div><div style="min-width:0;overflow-wrap:anywhere"><strong>'+escapeHtml(state.name)+'</strong><small>Display name · fictional readings</small></div></div><form id="profileForm" class="name-form"><div class="field"><label for="displayName">Display name or nickname</label><input id="displayName" name="displayName" type="text" maxlength="60" autocomplete="off" placeholder="Enter a display name" value="'+escapeHtml(state.name==='Demo member'?'':state.name)+'"></div><button class="primary" type="submit">Save name</button></form><div class="local-data"><h3>Local demo data</h3><p>'+(storageAvailable?'Your display name and simulated readings are stored on this browser and retained after refresh. They are not uploaded or synced to a server.':'Browser storage is unavailable. Changes may be lost on refresh.')+' Do not enter real health data.</p><button class="secondary" style="margin-top:12px" data-action="reset">Clear local demo data</button></div></section><section class="notice section">'+icon('shield')+'<div><strong>Private to this browser</strong><br>This demonstration does not store medical records, connect to equipment, diagnose conditions or share your data with other people.</div></section>';
 function render(){
+ if(!STORAGE_KEY)return;
  persistDemo();$('.top-actions .profile-icon').textContent=initials();
  $('#desktopNav').innerHTML=navHtml();$('#mobileNav').innerHTML=navHtml();$('#topTitle').textContent=navigation.find(x=>x[0]===state.page)[1];
  $('#app').innerHTML=({overview,trends,samples,profile}[state.page])();
  if(state.page==='trends') requestAnimationFrame(drawChart);
 }
-function go(page,scroll=true){if(!navigation.some(n=>n[0]===page))return;state.page=page;render();if(scroll)window.scrollTo({top:0,behavior:'instant'});history.replaceState(null,'','#'+page)}
+function go(page,scroll=true){if(!STORAGE_KEY||!navigation.some(n=>n[0]===page))return;state.page=page;render();if(scroll)window.scrollTo({top:0,behavior:'instant'});history.replaceState(null,'','#'+page)}
 function drawChart(){
  const c=$('#trendChart');if(!c)return;
  const m=markers.find(x=>x.id===state.marker), data=state.history.slice(-state.range), ctx=c.getContext('2d'), box=c.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
@@ -175,6 +193,7 @@ function addSample(){
 }
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-go],[data-action],[data-marker],[data-range]');if(!t)return;
+ if(!STORAGE_KEY)return;
  if(t.dataset.go){go(t.dataset.go);return}
  if(t.dataset.marker){state.marker=t.dataset.marker;go('trends');return}
  if(t.dataset.range){state.range=Number(t.dataset.range);render();return}
@@ -191,8 +210,130 @@ document.addEventListener('change',e=>{if(e.target.id==='markerSelect'){state.ma
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 window.addEventListener('hashchange',()=>{const p=location.hash.slice(1);if(p&&navigation.some(x=>x[0]===p))go(p)});
-window.addEventListener('resize',()=>{if(state.page==='trends')drawChart()});
-const first=location.hash.slice(1);go(navigation.some(n=>n[0]===first)?first:'overview',false);
+window.addEventListener('resize',()=>{if(STORAGE_KEY&&state.page==='trends')drawChart()});
+window.startWeScreen = function(userId){
+  STORAGE_KEY='wescreen-demo-user-v1:'+userId;
+  state.name='Demo member';state.demoDay=0;state.marker='glucose';state.range=7;state.history=[];state.page='overview';state.lastEvent='No new demonstration samples yet.';
+  base=new Date();base.setHours(8,12,0,0);storageAvailable=true;
+  for(let i=-30;i<0;i++)state.history.push({date:dateAt(i),values:valuesFor(i)});
+  restoreDemo();
+  const first=location.hash.slice(1);go(navigation.some(n=>n[0]===first)?first:'overview',false);
+};
+window.lockWeScreen=function(){
+  STORAGE_KEY='';state.name='Demo member';state.history=[];state.page='overview';
+  closeModal();$('#app').innerHTML='';$('#desktopNav').innerHTML='';$('#mobileNav').innerHTML='';$('.top-actions .profile-icon').textContent='DM';
+};
+
+</script>
+<script>window.WESCREEN_AUTH_CONFIG = { url: "https://piuimywzebqhhziuauht.supabase.co", publishableKey: "sb_publishable_oCXay_Sgt3M7DMvFEbj3bA_wvXvucLn" };</script>
+<script>
+'use strict';
+(() => {
+  const el=id=>document.getElementById(id);
+  const screen=el('authScreen'), shell=el('dashboardShell'), mobileNav=el('mobileNav');
+  const form=el('authSend'), verifyForm=el('authVerify');
+  const identifier=el('identifier'), otp=el('otp'), status=el('authStatus');
+  const send=el('sendOtp'), verify=el('verifyOtp'), resend=el('resendOtp');
+  const signOut=el('signOut');
+  const conf=window.WESCREEN_AUTH_CONFIG||{};
+  const REMEMBER_KEY='wescreen-auth-login-start-v1', MAX_AGE=30*24*60*60*1000;
+  let destination='', client=null, busy=false, resendUntil=0, timer, activeId=null, sessionStart=0, expiryTimer;
+  const showStatus=(message,error=false)=>{status.textContent=message;status.classList.toggle('error',error)};
+  const credentials=()=>({email:destination});
+  const lock=(message='')=>{
+    activeId=null;window.lockWeScreen();shell.hidden=true;mobileNav.hidden=true;screen.hidden=false;
+    if(message)showStatus(message,true);
+  };
+  const localMarker=()=>{try{return JSON.parse(localStorage.getItem(REMEMBER_KEY)||'null')}catch{return null}};
+  const remember=(uid,start)=>{try{localStorage.setItem(REMEMBER_KEY,JSON.stringify({uid,start}))}catch{}};
+  const forget=()=>{try{localStorage.removeItem(REMEMBER_KEY)}catch{}};
+  function showDashboard(session,start){
+    if(!session?.user?.id)return;
+    sessionStart=start;activeId=session.user.id;remember(activeId,start);
+    screen.hidden=true;shell.hidden=false;mobileNav.hidden=false;
+    window.startWeScreen(activeId);
+    scheduleExpiry();
+  }
+  function scheduleExpiry(){
+    clearTimeout(expiryTimer);
+    const remaining=MAX_AGE-(Date.now()-sessionStart);
+    if(remaining<=0){void exit('Your sign-in has expired. Please request a new code.');return}
+    expiryTimer=setTimeout(scheduleExpiry,Math.min(remaining,2147483647));
+  }
+  async function exit(message=''){
+    // Clear the local UI first; the provider revokes the local session.
+    clearTimeout(expiryTimer);
+    forget();lock(message);
+    resetForm();
+    if(message)showStatus(message,true);
+    if(client){try{const {error}=await client.auth.signOut({scope:'local'});if(error)showStatus('Signed out of this screen; network sign-out could not be confirmed.',true)}catch{showStatus('Signed out of this screen; network sign-out could not be confirmed.',true)}}
+  }
+  function resetForm(){
+    verifyForm.hidden=true;form.hidden=false;otp.value='';destination='';showStatus('');
+  }
+  function disableBusy(value){busy=value;send.disabled=value||!client;verify.disabled=value;updateResend()}
+  function updateResend(){
+    const seconds=Math.max(0,Math.ceil((resendUntil-Date.now())/1000));
+    resend.disabled=busy||seconds>0||!client;
+    resend.textContent=seconds?'Resend in '+seconds+'s':'Resend code';
+  }
+  function startCountdown(){resendUntil=Date.now()+60000;clearInterval(timer);updateResend();timer=setInterval(()=>{updateResend();if(Date.now()>=resendUntil)clearInterval(timer)},1000)}
+  function normaliseIdentifier(){
+    const value=identifier.value.trim();
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)?value:'';
+  }
+  async function requestCode(){
+    if(!client||busy)return;
+    showStatus('');disableBusy(true);
+    try {
+      const {error}=await client.auth.signInWithOtp({...credentials(),options:{shouldCreateUser:true}});
+      if(error)throw error;
+      el('authSent').textContent='Check your email for a six-digit code.';
+      form.hidden=true;verifyForm.hidden=false;otp.value='';startCountdown();otp.focus();
+      showStatus('Code requested.');
+    }catch{showStatus('Could not send a code. Check the details or wait a moment before trying again.',true)}
+    finally{disableBusy(false)}
+  }
+  form.addEventListener('submit',e=>{
+    e.preventDefault();if(busy)return;
+    destination=normaliseIdentifier();
+    if(!destination){showStatus('Enter a valid email address.',true);return}
+    void requestCode();
+  });
+  verifyForm.addEventListener('submit',async e=>{
+    e.preventDefault();if(busy||!client)return;
+    if(!/^\d{6}$/.test(otp.value.trim())){showStatus('Enter the 6-digit code.',true);return}
+    disableBusy(true);showStatus('');
+    try{
+      const {data,error}=await client.auth.verifyOtp({...credentials(),token:otp.value.trim(),type:'email'});
+      if(error||!data?.session?.user?.id)throw error||new Error('No verified session');
+      otp.value='';identifier.value='';destination='';resetForm();showDashboard(data.session,Date.now());
+    }catch{showStatus('The code could not be verified. Check it or request a new one.',true)}
+    finally{disableBusy(false)}
+  });
+  resend.addEventListener('click',()=>{if(!busy&&Date.now()>=resendUntil)void requestCode()});
+  el('changeIdentifier').addEventListener('click',()=>{if(!busy){resetForm();identifier.focus()}});
+  signOut.addEventListener('click',()=>void exit());
+  window.addEventListener('focus',()=>{if(activeId&&Date.now()-sessionStart>=MAX_AGE)void exit('Your sign-in has expired. Please request a new code.')});
+  async function init(){
+    disableBusy(true);
+    if(!conf.url||!conf.publishableKey){showStatus('Authentication service has not been connected yet.',true);disableBusy(false);return}
+    try{
+      const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+      client=createClient(conf.url,conf.publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'wescreen-auth-token-v1'}});
+      const {data,error}=await client.auth.getSession();
+      const session=data?.session, marker=localMarker();
+      if(error)throw error;
+      if(session&&marker?.uid===session.user.id&&Number.isFinite(marker.start)&&Date.now()>=marker.start&&Date.now()-marker.start<MAX_AGE)showDashboard(session,marker.start);
+      else if(session)await exit('Please verify your sign-in again.');
+      client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'&&activeId){forget();lock('Please sign in again.');resetForm()}});
+      // Check other open tabs and enforce the local remembered-login deadline.
+      window.addEventListener('storage',e=>{if(e.key===REMEMBER_KEY&&activeId&&!localMarker())lock('Please sign in again.')});
+    }catch{client=null;showStatus('Authentication is temporarily unavailable. Please try again later.',true)}
+    finally{disableBusy(false)}
+  }
+  void init();
+})();
 
 </script>
 </body>
