@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#075b55">
+<title>WeScreen — Biomarker Dashboard</title>
+<meta name="description" content="WeScreen biomarker companion with simulated readings and sample history.">
+<style>
+:root{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#193235;background:#edf3f3;font-size:16px;--teal:#0b776e;--dark:#0d524d;--muted:#617477;--border:#e1eae9;--pale:#e7f5f0;--amber:#a66b21;--navy:#123b3a;--shadow:0 7px 22px #183b3610}
+*{box-sizing:border-box}body{margin:0}button,a,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #45a69d;outline-offset:3px}a{color:inherit;text-decoration:none}button{color:inherit}h1,h2,h3,p{margin:0}p{line-height:1.5}svg{width:22px;height:22px;display:block;flex-shrink:0}.shell{max-width:1360px;margin:auto;min-height:100vh;display:grid;grid-template-columns:224px minmax(0,1fr)}.sidebar{display:flex;flex-direction:column;padding:32px 18px 25px;background:#fbfdfc;border-right:1px solid var(--border);position:sticky;top:0;height:100vh}.brand{display:flex;gap:10px;align-items:center;padding:0 10px}.brand-mark{position:relative;width:37px;height:37px;border-radius:13px;background:#0b766c;display:grid;place-items:center;overflow:hidden}.brand-mark span{position:absolute;left:11px;top:8px;width:15px;height:20px;background:#eafff8;border-radius:65% 65% 70% 70%;transform:rotate(38deg)}.brand-mark i{position:absolute;width:14px;height:7px;top:17px;left:12px;border-left:2px solid #0b766c;border-bottom:2px solid #0b766c;transform:rotate(-42deg)}.brand strong{font-size:24px;letter-spacing:-1.6px;color:#153e3c;line-height:1}.brand strong span{color:#16877a}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.15px;margin-top:4px}.nav{display:flex;flex-direction:column;gap:6px;margin-top:58px}.nav button{display:flex;align-items:center;gap:12px;padding:13px 14px;border:0;background:transparent;border-radius:11px;color:#5d7274;font-weight:600;font-size:14px;text-align:left}.nav button:hover{background:#eef6f4}.nav button.active{background:#e2f1ed;color:#08766c}.nav button.active svg{stroke-width:2.2}.sidebar-bottom{margin-top:auto;padding:14px 10px 0;border-top:1px solid var(--border);color:var(--muted);font-size:12px}.sidebar-bottom p{margin-top:9px}.demo-label{display:flex;gap:7px;align-items:center;font-weight:700;color:#516b68}.dot{width:8px;height:8px;border-radius:50%;background:#e6ad59;display:inline-block;flex-shrink:0}.main{padding:0 35px 10px;max-width:1120px;width:100%;margin:auto}.topbar{height:83px;display:flex;align-items:center;justify-content:space-between}.top-title{color:#647679;font-size:14px;font-weight:650}.top-actions{display:flex;gap:12px;align-items:center}.demo-chip{font-size:11px;font-weight:800;letter-spacing:1px;color:#80632f;background:#fbf2dd;border:1px solid #ebdbb4;padding:7px 9px;border-radius:7px}.iconbutton{display:flex;align-items:center;justify-content:center;width:40px;height:40px;background:#fff;border:1px solid var(--border);border-radius:50%}.profile-icon{font-size:12px;font-weight:800;color:#17665d;background:#d4ede5;border:none}.mobile-brand,.mobile-nav{display:none}.page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:12px 0 24px}.eyebrow{color:var(--teal);font-weight:700;font-size:13px;margin-bottom:7px}.page-heading h1{font-size:clamp(27px,3.2vw,36px);letter-spacing:-1.5px;line-height:1.1;font-weight:750}.page-heading p{font-size:14px;margin-top:8px;color:var(--muted)}.date-text{font-size:13px;white-space:nowrap;color:var(--muted);font-weight:650}.top-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,1fr);gap:18px;align-items:stretch}.hero{position:relative;padding:24px;background:linear-gradient(126deg,#0d5b51 0%,#0b7466 100%);color:#fff;min-height:218px;overflow:hidden;border-radius:22px;box-shadow:0 8px 23px #155e5021}.hero::before,.hero::after{content:"";position:absolute;width:225px;height:225px;border:1px solid #ffffff26;border-radius:50%;right:-72px;top:-95px}.hero::after{width:310px;height:310px;right:-112px;top:-138px}.hero .hero-top{position:relative;display:flex;justify-content:space-between;align-items:center}.hero .pill{color:#fff;background:#ffffff24;border-color:#ffffff38}.hero small{color:#d2eae3;font-size:13px}.hero-content{position:relative;display:flex;align-items:center;justify-content:space-between;gap:19px;margin-top:21px}.hero h2{font-size:27px;letter-spacing:-.8px;line-height:1.13}.hero p{color:#d5ede6;font-size:14px;margin-top:8px;max-width:290px}.hero-bottom{display:flex;gap:10px;align-items:center;margin-top:20px;position:relative;font-size:12px;color:#e4f5ef;font-weight:600}.hero-bottom .tiny-line{width:1px;height:16px;background:#ffffff4a}.panel{background:#fff;border:1px solid var(--border);border-radius:20px;padding:21px;box-shadow:var(--shadow)}.sample-summary{display:flex;flex-direction:column;gap:14px}.panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px}.panel-title h2{font-size:17px;letter-spacing:-.35px}.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:8px;color:#23775f;background:#e5f4ec;font-size:11px;font-weight:750;white-space:nowrap}.pill.warn{background:#fff2dc;color:#966225}.pill.neutral{color:#667678;background:#eef2f2}.pill .dot{width:6px;height:6px;background:#359b64}.pill.warn .dot{background:#d39945}.pill.neutral .dot{background:#899797}.sample-id{display:flex;align-items:center;gap:12px}.sample-symbol{width:48px;height:48px;border-radius:13px;background:#e6f3f0;color:#147d71;display:grid;place-items:center}.sample-id strong{display:block;font-size:14px}.sample-id small{color:var(--muted);display:block;margin-top:3px;font-size:12px}.sample-row{display:flex;justify-content:space-between;color:#617477;font-size:13px;gap:10px;align-items:center}.sample-row b{color:#233e3e}.progress{height:7px;border-radius:20px;overflow:hidden;background:#e9efed}.progress span{height:100%;background:#34a38d;border-radius:20px;display:block;transition:width .3s}.primary{border:0;background:#0a7669;color:#fff;padding:13px 16px;border-radius:11px;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px}.primary:hover{background:#095c53}.secondary{border:1px solid #d0e2df;background:#fbfdfc;padding:11px 14px;border-radius:10px;font-weight:650;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:43px}.secondary:hover{background:#eff7f4}.text-button{border:0;background:none;padding:7px 0;color:#167c70;font-size:14px;font-weight:700}.section{margin-top:28px}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.section-heading h2{font-size:21px;letter-spacing:-.65px}.section-heading small{font-size:12px;color:var(--muted);font-weight:600}.summary-chip{border:1px solid #cde6dc;background:#f4fbf8;color:#28776a;font-weight:650;font-size:12px;border-radius:8px;padding:7px 10px;white-space:nowrap}.marker-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.marker-card{position:relative;background:#fff;text-align:left;border:1px solid var(--border);border-radius:15px;padding:15px 14px;min-height:142px;display:flex;flex-direction:column;gap:9px;transition:box-shadow .15s,border .15s,transform .15s;box-shadow:0 3px 10px #243d3910}.marker-card:hover{border-color:#9bcfc0;transform:translateY(-2px);box-shadow:0 7px 18px #243d3915}.marker-top{display:flex;align-items:center;gap:9px}.marker-icon{width:33px;height:33px;background:#edf6f2;color:#0b8172;border-radius:10px;display:grid;place-items:center;flex:none;font-size:17px;font-weight:700}.marker-icon svg{width:18px;height:18px}.marker-icon.gold{background:#fbf3e8;color:#a67539}.marker-icon.blue{background:#eaf1fb;color:#4879a4}.marker-icon.violet{background:#f1eff9;color:#7567ad}.marker-top h3{font-size:14px;font-weight:700;line-height:1.2}.marker-top .chevron{margin-left:auto;color:#819392}.value-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px;margin-top:0}.value{font-size:23px;font-weight:750;letter-spacing:-.7px;color:#1d383a;line-height:1.1}.unit{font-size:11px;font-weight:600;color:#718184}.value.grade{font-size:21px}.marker-status{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:650;color:#257660;margin-top:auto}.marker-status.changed{color:#a56a26}.marker-status.muted{color:#7b8788}.marker-status svg{width:14px;height:14px}.note{font-size:13px;color:#637679;margin-top:16px;line-height:1.5}.notice{background:#fff;border:1px solid var(--border);border-radius:13px;padding:15px;display:flex;align-items:flex-start;gap:11px;font-size:13px;color:#596c70;line-height:1.5}.notice svg{color:#398b80;flex:none;width:20px;height:20px}.notice strong{color:#294441}.footer{font-size:12px;font-weight:500;color:#758584;margin:24px 0 18px;text-align:center}.detail-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:18px}.trend-panel h2{font-size:19px}.tab-group{display:flex;padding:3px;border-radius:9px;background:#f1f5f4;gap:3px}.tab-group button{border:none;padding:7px 13px;border-radius:7px;background:transparent;font-size:13px;font-weight:650;color:#647777}.tab-group button.active{background:#fff;color:#08796d;box-shadow:0 1px 6px #122b2612}.large-value{font-size:40px;letter-spacing:-1.8px;font-weight:760;color:#183f3b;line-height:1}.chart-wrap{height:220px;margin-top:12px;position:relative}.chart-wrap canvas{width:100%;height:100%}.chart-side{display:grid;gap:12px;margin-top:18px}.history-row{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:12px 0;border-bottom:1px solid #edf1f0;gap:12px}.history-row:last-child{border-bottom:0}.history-row small{display:block;font-size:12px;color:#718382;margin-top:4px}.history-row b{font-weight:700}.field{margin-bottom:16px}.field label{display:block;color:#536a6a;font-weight:650;font-size:13px;margin-bottom:7px}select,input{width:100%;padding:12px 11px;background:#fbfdfc;border:1px solid #d7e2df;border-radius:9px;color:#27403e;font:inherit;font-size:14px}.sample-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.sample-panel h2{font-size:19px}.sample-panel p{font-size:14px;color:var(--muted)}.sample-panel .primary,.sample-panel .secondary{width:100%;margin-top:14px}.key-value{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--border);gap:10px;font-size:14px}.key-value:last-child{border-bottom:0}.key-value small{display:block;color:var(--muted);font-size:12px;margin-top:4px}.settings-list{display:grid;gap:16px}.setting{display:flex;align-items:center;justify-content:space-between;gap:16px}.setting h3{font-size:16px}.setting p{font-size:13px;color:var(--muted);margin-top:5px}.switch{width:48px;height:28px;border:0;border-radius:20px;background:#c9d2d1;padding:3px;display:flex;flex:none}.switch.on{background:#168b77;justify-content:flex-end}.switch span{width:22px;height:22px;background:#fff;border-radius:50%;box-shadow:0 1px 3px #0002}.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.choice{border:1px solid var(--border);padding:10px 13px;background:#fff;border-radius:10px;font-size:14px;font-weight:650}.choice.active{border-color:#67ac9c;background:#eef9f5;color:#08796a}.overlay{position:fixed;inset:0;background:#163c3abb;display:flex;align-items:center;justify-content:center;z-index:20;padding:18px;backdrop-filter:blur(4px)}.overlay[hidden]{display:none}.dialog{background:#fff;width:min(100%,450px);border-radius:22px;padding:22px;box-shadow:0 20px 70px #112e3544;max-height:90vh;overflow:auto}.dialog h2{font-size:22px;letter-spacing:-.5px}.dialog p{font-size:14px;color:var(--muted);margin:7px 0 12px}.dialog-top{display:flex;justify-content:space-between;align-items:center;gap:15px}.dialog-top button{border:none;background:#eef3f2;border-radius:50%;width:36px;height:36px;font-size:21px}.dialog .primary,.dialog .secondary{width:100%;margin-top:10px}.dialog .radio-row{display:flex;align-items:center;padding:12px;border:1px solid var(--border);border-radius:10px;gap:10px;margin-top:8px;cursor:pointer}.radio-row input{width:auto;accent-color:#0c8c76}.radio-row:has(input:checked){border-color:#73b6a5;background:#f2faf6}.radio-row strong{font-size:14px}.radio-row small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.step-list{display:grid;gap:10px;margin:20px 0}.step{display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px;background:#f1f5f4;font-size:13px;font-weight:650;color:#84928f}.step.done{background:#e6f4ee;color:#277a64}.step.active{background:#e6f2fc;color:#376b91}.step .step-circle{width:24px;height:24px;border-radius:50%;background:#d9e2e0;display:grid;place-items:center;font-size:12px}.step.done .step-circle{background:#2b9a82;color:white}.step.active .step-circle{background:#6ca3c8;color:white}.dialog-buttons{display:flex;gap:8px}.dialog-buttons>*{flex:1}#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%) translateY(25px);opacity:0;pointer-events:none;background:#173e3b;color:#fff;padding:13px 17px;border-radius:11px;box-shadow:0 9px 25px #0002;z-index:30;font-size:14px;max-width:90vw;text-align:center;transition:.2s}#toast.visible{opacity:1;transform:translateX(-50%) translateY(0)}.empty{padding:30px;color:var(--muted);text-align:center}.meta-line{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}.muted{color:var(--muted)}.row-wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}.screen-status{max-width:270px}.trend-select{flex:1;min-width:0}.status-count{font-size:13px;color:#536a6a;font-weight:600}.hero-ring{position:relative;width:105px;height:105px;flex:none;display:grid;place-items:center;border-radius:50%;background:conic-gradient(#c5f5df 0deg,#d3f5e7 360deg);padding:7px}.hero-ring>div{background:#0e6a5e;border-radius:50%;width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column}.hero-ring b{font-size:29px;letter-spacing:-1.5px;line-height:1.1}.hero-ring span{font-size:11px;color:#d1efdf;line-height:1.3}
+@media(max-width:1020px){.shell{grid-template-columns:180px minmax(0,1fr)}.sidebar{padding-inline:12px}.main{padding-inline:23px}.marker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:20px}.hero-ring{width:88px;height:88px}.hero-ring b{font-size:25px}.detail-grid{grid-template-columns:1fr}.hero h2{font-size:23px}}
+@media(max-width:720px){.shell{display:block}.sidebar{display:none}.main{padding:0 16px 80px}.topbar{height:64px}.top-title{display:none}.mobile-brand{display:flex;padding:0;gap:7px}.mobile-brand .brand-mark{width:33px;height:33px;border-radius:11px}.mobile-brand .brand-mark span{left:9px;top:6px}.mobile-brand .brand-mark i{left:10px;top:15px}.mobile-brand strong{font-size:24px}.top-actions{gap:8px}.profile-icon{width:34px;height:34px}.demo-chip{font-size:10px;letter-spacing:.4px}.page-heading{margin:10px 0 20px;align-items:flex-start;gap:8px}.page-heading h1{font-size:28px;letter-spacing:-1px}.page-heading p{font-size:13px;line-height:1.45}.date-text{display:none}.top-grid,.sample-grid{grid-template-columns:1fr;gap:12px}.hero{border-radius:19px;padding:19px;min-height:190px}.hero h2{font-size:25px}.hero-ring{width:94px;height:94px}.hero-content{margin-top:19px}.hero-bottom{margin-top:17px;font-size:11px}.panel{border-radius:16px;padding:17px}.sample-summary{gap:12px}.section{margin-top:24px}.section-heading{margin-bottom:11px}.section-heading h2{font-size:19px}.marker-card{padding:13px 11px;min-height:132px;gap:8px;border-radius:14px}.marker-grid{gap:9px}.marker-top{gap:6px}.marker-top h3{font-size:13px}.marker-icon{width:30px;height:30px;border-radius:9px}.marker-icon svg{width:17px;height:17px}.marker-top .chevron{display:none}.value{font-size:23px}.value.grade{font-size:18px}.marker-status{font-size:10px;line-height:1.3}.summary-chip{font-size:11px;padding:6px 8px}.mobile-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #dce7e4;display:grid;grid-template-columns:repeat(4,1fr);z-index:10;padding:7px 5px max(10px,env(safe-area-inset-bottom));box-shadow:0 -3px 10px #294c4010}.mobile-nav button{display:flex;flex-direction:column;align-items:center;gap:4px;color:#758783;font-size:11px;font-weight:650;padding:6px 3px;border:0;background:none}.mobile-nav button.active{color:#07796b}.mobile-nav button svg{width:22px;height:22px}.detail-grid{gap:12px}.footer{margin-bottom:8px;font-size:11px}.dialog{padding:19px}.overlay{align-items:flex-end;padding:10px}.hero p{font-size:13px}.section-heading small{font-size:11px}#toast{bottom:85px}.chart-wrap{height:190px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.name-form{margin:18px 0 10px;display:flex;align-items:flex-end;gap:10px}.name-form .field{flex:1;margin:0;min-width:0}.name-form .field input{min-height:46px;background:#f9fcfb}.name-form .primary{flex:none}.local-data{margin-top:20px;border-top:1px solid var(--border);padding-top:18px}.local-data h3{font-size:16px}.local-data p{font-size:14px;color:var(--muted);margin-top:7px}.eyebrow{overflow-wrap:anywhere}.profile-icon{overflow:hidden}.name-form input{font-size:16px}
+@media(max-width:410px){.name-form{flex-direction:column;align-items:stretch}.name-form .primary{width:100%}}
+[hidden]{display:none!important}.auth-screen{min-height:100dvh;display:grid;place-items:center;padding:26px;background:radial-gradient(ellipse at 25% 10%,#d3ebe5 0,transparent 53%),linear-gradient(130deg,#f4f8f7,#e3efec)}.auth-card{width:min(100%,440px);background:#fff;border:1px solid var(--border);border-radius:25px;box-shadow:0 16px 70px #183b3616;padding:34px}.auth-card .brand{padding:0}.auth-intro{margin:30px 0 20px}.auth-intro h1{font-size:28px;letter-spacing:-.85px;margin-bottom:6px}.auth-intro p,.auth-sent{font-size:14px;color:var(--muted)}.auth-btn{width:100%;justify-content:center;margin-top:2px}.auth-card input{font-size:16px;min-height:48px}.auth-sent{margin:0 0 17px;overflow-wrap:anywhere}.auth-links{display:flex;gap:12px;justify-content:space-between;margin-top:14px}.auth-links button{background:none;border:none;padding:8px 0;color:var(--teal);font-size:12px;font-weight:650}.auth-message{font-size:13px;line-height:1.5;color:#526c63;margin-top:14px;min-height:20px}.auth-message.error{color:#a34b39}.auth-privacy{border-top:1px solid var(--border);padding-top:16px;margin-top:18px;font-size:12px;color:var(--muted)}.logout-btn{font-size:12px;padding:9px 12px;white-space:nowrap}@media(max-width:500px){.auth-card{padding:24px}.logout-btn{padding:7px 8px;font-size:11px}.top-actions .demo-chip{display:none}.auth-screen{padding:16px}} 
+
+</style>
+</head>
+<body>
+<section class="auth-screen" id="authScreen" aria-labelledby="authTitle">
+  <div class="auth-card">
+    <div class="brand"><div class="brand-mark"><span></span><i></i></div><div><strong>we<span>screen</span></strong><small>Health companion</small></div></div>
+    <div class="auth-intro"><h1 id="authTitle">Welcome to WeScreen</h1><p>Enter your email address to receive a one-time sign-in code.</p></div>
+    <form id="authSend" autocomplete="on">
+      <div class="field"><label id="identifierLabel" for="identifier">Email address</label><input id="identifier" name="identifier" type="email" autocomplete="email" required placeholder="name@example.com"></div>
+      <button id="sendOtp" class="primary auth-btn" type="submit">Send OTP</button>
+    </form>
+    <form id="authVerify" hidden autocomplete="off">
+      <p class="auth-sent" id="authSent"></p>
+      <div class="field"><label for="otp">One-time code</label><input id="otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" minlength="6" pattern="[0-9]{6}" placeholder="Enter 6-digit code" required></div>
+      <button id="verifyOtp" class="primary auth-btn" type="submit">Verify and sign in</button>
+      <div class="auth-links"><button type="button" id="changeIdentifier">Change email address</button><button type="button" id="resendOtp" disabled>Resend code</button></div>
+    </form>
+    <p id="authStatus" class="auth-message" role="status" aria-live="polite"></p>
+    <p class="auth-privacy">Sign-in is remembered on this browser for up to 30 days. Fictional sample data only; never enter actual medical information.</p>
+  </div>
+</section>
+<div class="shell" id="dashboardShell" hidden>
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="WeScreen overview">
+      <div class="brand-mark"><span></span><i></i></div>
+      <div><strong>we<span>screen</span></strong><small>Health companion</small></div>
+    </a>
+    <nav id="desktopNav" class="nav" aria-label="Main navigation"></nav>
+    <div class="sidebar-bottom">
+      <div class="demo-label"><span class="dot"></span> Concept demo</div>
+      <p>Illustrative data only.<br>Not a clinical application.</p>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <a class="mobile-brand brand" href="#overview" aria-label="WeScreen overview"><div class="brand-mark"><span></span><i></i></div><strong>we<span>screen</span></strong></a>
+      <span class="top-title" id="topTitle">Overview</span>
+      <div class="top-actions"><span class="demo-chip">DEMO DATA</span><button type="button" id="signOut" class="secondary logout-btn">Sign out</button><button class="iconbutton profile-icon" data-go="profile" aria-label="Open profile">DM</button></div>
+    </header>
+    <div id="app" tabindex="-1"></div>
+    <footer class="footer">WeScreen · Fictional data only. Not intended for diagnosis or medical record storage.</footer>
+  </main>
+</div>
+<nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation" hidden></nav>
+<div id="modal" class="overlay" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const I = {
+ home:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
+ trends:'<path d="M3 19h18M3 19V5M6 14l4-4 4 3 6-7"/><circle cx="20" cy="6" r="1"/>',
+ profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/>',
+ droplet:'<path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13z"/>',
+ flask:'<path d="M8 3h8M10 3v7L5 19a1 1 0 0 0 1 2h12a1 1 0 0 0 1-2l-5-9V3M8 15h8"/>',
+ shield:'<path d="M12 2l8 3v7c0 5-4 8-8 10-4-2-8-5-8-10V5z"/><path d="m9 12 2 2 4-4"/>',
+ spark:'<path d="M3 12h5l3-7 3 14 2-7h5"/>',
+ circle:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ leaf:'<path d="M20 4c-11 0-16 5-16 11a5 5 0 0 0 5 5c7 0 11-5 11-16zM4 20c3-4 6-7 10-10"/>',
+ check:'<path d="m5 12 4 4L19 6"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
+ right:'<path d="m9 18 6-6-6-6"/>',
+ sync:'<path d="M20 8a8 8 0 0 0-14-3L3 8m0-5v5h5m-4 8a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/>',
+ lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+ back:'<path d="m15 18-6-6 6-6"/>',
+ dash:'<path d="M6 12h12"/>'
+};
+const icon=(name,cls='')=>'<svg class="'+cls+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(I[name]||I.flask)+'</svg>';
+const markers=[
+ {id:'glucose',name:'Glucose',unit:'mmol/L',kind:'number',dec:1,icon:'droplet',color:'blue',about:'Estimated urine glucose. It is not a blood glucose reading or a substitute for a laboratory blood test.'},
+ {id:'protein',name:'Protein / albumin',kind:'grade',levels:['Negative','Trace','1+','2+','3+'],icon:'shield',color:'gold',about:'A graded urine protein screening result. Clinical assessment and laboratory testing are needed to interpret a change.'},
+ {id:'sg',name:'Specific gravity',unit:'',kind:'number',dec:3,icon:'droplet',color:'blue',about:'An illustrative measure of sample concentration.'},
+ {id:'ph',name:'pH',unit:'pH',kind:'number',dec:1,icon:'flask',color:'',about:'A numeric estimate of urine acidity. This is a screening trend, not a diagnosis.'},
+ {id:'ketones',name:'Ketones',kind:'grade',levels:['Negative','Trace','Small','Moderate','Large'],icon:'spark',color:'gold',about:'A graded urine ketone result. It does not measure blood ketones or rule out an emergency.'},
+ {id:'leukocytes',name:'Leukocytes',kind:'grade',levels:['Negative','Trace','1+','2+','3+'],icon:'shield',color:'violet',about:'A graded urine screening result for white blood cells. Changes are not a diagnosis of infection.'},
+ {id:'nitrite',name:'Nitrite',kind:'grade',levels:['Negative','Positive'],icon:'flask',color:'',about:'A qualitative urine marker. Results alone cannot diagnose a urinary tract infection.'},
+ {id:'blood',name:'Blood (occult)',kind:'grade',levels:['Negative','Trace','1+','2+','3+'],icon:'droplet',color:'violet',about:'A graded urine screening for hidden blood. Laboratory confirmation may be needed.'},
+ {id:'bilirubin',name:'Bilirubin',kind:'grade',levels:['Negative','1+','2+','3+'],icon:'leaf',color:'gold',about:'This demo displays the qualitative result.'},
+ {id:'urobilinogen',name:'Urobilinogen',kind:'grade',levels:['Not raised','Raised'],icon:'flask',color:'gold',about:'This demo displays the qualitative result.'}
+];
+const navigation=[['overview','Overview','home'],['trends','Trends','trends'],['samples','Samples','flask'],['profile','Profile','profile']];
+const $=q=>document.querySelector(q);
+const state={name:'Demo member',demoDay:0,marker:'glucose',range:7,busy:false,history:[],page:'overview',lastEvent:'No new demonstration samples yet.'};
+let base=new Date();base.setHours(8,12,0,0);
+const dateAt=days=>{const d=new Date(base);d.setDate(d.getDate()+days);return d};
+const dformat=(d,opts)=>new Intl.DateTimeFormat('en-IN',opts).format(d);
+const fullDay=d=>dformat(d,{day:'numeric',month:'long',year:'numeric'});
+const shortDay=d=>dformat(d,{day:'numeric',month:'short'});
+const time=d=>dformat(d,{hour:'numeric',minute:'2-digit',hour12:true});
+const dayKey=d=>d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();
+const valuesFor=i=>({glucose:[0.4,0.5,0.5,0.6,0.5,0.5,0.5][((i%7)+7)%7],protein:i===-1?'Trace':'Negative',sg:[1.018,1.019,1.017,1.018,1.018,1.018,1.018][((i%7)+7)%7],ph:[6.3,6.2,6.4,6.2,6.3,6.2,6.4][((i%7)+7)%7],ketones:'Negative',leukocytes:'Negative',nitrite:'Negative',blood:'Negative',bilirubin:'Negative',urobilinogen:'Not raised'});
+for(let i=-30;i<0;i++)state.history.push({date:dateAt(i),values:valuesFor(i)});
+let STORAGE_KEY='';
+let storageAvailable=true;
+const cleanName=x=>typeof x==='string'?x.trim().replace(/\s+/g,' ').slice(0,60):'';
+const escapeHtml=x=>String(x).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const initials=()=>state.name.split(/\s+/).filter(Boolean).slice(0,2).map(part=>Array.from(part)[0].toUpperCase()).join('');
+function restoreDemo(){
+ try {
+   const raw=localStorage.getItem(STORAGE_KEY);
+   if(!raw)return;
+   const saved=JSON.parse(raw);
+   const savedBase=new Date(saved.base);
+   const readings=Array.isArray(saved.history)?saved.history.map(h=>({date:new Date(h.date),values:h.values})).filter(h=>Number.isFinite(h.date.getTime())&&h.values&&markers.every(m=>m.kind==='number'?Number.isFinite(h.values[m.id]):m.levels.includes(h.values[m.id]))).slice(-365):[];
+   if(Number.isFinite(savedBase.getTime())&&readings.length>=2&&Number.isInteger(saved.demoDay)&&saved.demoDay>=0){
+     base=savedBase;state.history=readings;state.demoDay=saved.demoDay;
+   }
+   state.name=cleanName(saved.name)||'Demo member';
+   if(typeof saved.lastEvent==='string'&&saved.lastEvent.length<=220)state.lastEvent=saved.lastEvent;
+ }catch(err){storageAvailable=false}
+}
+function persistDemo(){
+ try{
+   localStorage.setItem(STORAGE_KEY,JSON.stringify({base:base.toISOString(),name:state.name,demoDay:state.demoDay,history:state.history.slice(-365),lastEvent:state.lastEvent}));
+   storageAvailable=true;
+ }catch(err){storageAvailable=false}
+}
+const latest=()=>state.history.at(-1);
+const previous=()=>state.history.at(-2);
+const currentDay=()=>dateAt(state.demoDay);
+const fmt=(m,v)=>m.kind==='number'?Number(v).toFixed(m.dec):v;
+const changed=m=>latest().values[m.id]!==previous().values[m.id];
+const countChanges=()=>markers.filter(m=>changed(m)).length;
+const navHtml=()=>navigation.map(([id,name,i])=>'<button data-go="'+id+'" class="'+(state.page===id?'active':'')+'" '+(state.page===id?'aria-current="page"':'')+'>'+icon(i)+'<span>'+name+'</span></button>').join('');
+const heading=(title,sub,eyebrow='')=>'<div class="page-heading"><div>'+(eyebrow?'<div class="eyebrow">'+eyebrow+'</div>':'')+'<h1>'+title+'</h1><p>'+sub+'</p></div><span class="date-text">'+fullDay(currentDay())+' · Demo day</span></div>';
+const statusPill=(text,kind='')=>'<span class="pill '+kind+'"><i class="dot"></i>'+text+'</span>';
+const markerHtml=m=>{
+ const v=latest().values[m.id], ch=changed(m), masked=m.conditional&&v==='No flag';
+ return '<button class="marker-card" data-marker="'+m.id+'" aria-label="View '+m.name+' history"><div class="marker-top"><span class="marker-icon '+m.color+'">'+icon(m.icon)+'</span><h3>'+m.name+'</h3>'+icon('right','chevron')+'</div><div class="value-line"><span class="value '+(m.kind==='grade'?'grade':'')+'">'+fmt(m,v)+'</span>'+(m.unit?'<span class="unit">'+m.unit+'</span>':'')+'</div><div class="marker-status '+(masked?'muted':ch?'changed':'')+'">'+icon(masked?'dash':ch?'trends':'check')+(masked?'No flag displayed':ch?'Changed since last reading':'Unchanged since last reading')+'</div></button>';
+};
+const sampleSummary=()=>'<section class="panel sample-summary"><div class="panel-title"><h2>Sample history</h2>'+statusPill('Demo data','neutral')+'</div><div class="sample-id"><span class="sample-symbol">'+icon('flask')+'</span><div><strong>Fictional lab sample</strong><small>'+state.history.length+' example records</small></div></div><button class="primary" data-action="simulate">'+icon('sync')+'Add simulated result</button><small class="muted" style="font-size:12px">Creates a fictional reading for the next demo day.</small></section>';
+const overview=()=>heading('Your biomarker dashboard','A private view of example biomarker trends.','HELLO, '+escapeHtml(state.name.toUpperCase()))+'<div class="top-grid"><section class="hero"><div class="hero-top"><span class="pill">'+icon('check')+' Sample recorded (demo)</span><small>'+shortDay(latest().date)+'</small></div><div class="hero-content"><div><h2>Latest screening</h2><p>'+countChanges()+' marker values changed since your previous simulated reading.</p></div><div class="hero-ring" aria-label="10 urine markers screened"><div><b>10</b><span>markers<br>recorded</span></div></div></div><div class="hero-bottom">'+icon('calendar')+' '+fullDay(latest().date)+' · '+time(latest().date)+' <span class="tiny-line"></span> '+'Fictional result'+'</div></section>'+sampleSummary()+'</div><section class="section"><div class="section-heading"><h2>Biomarkers · sample panel</h2><span class="summary-chip">'+(markers.length-countChanges())+' unchanged / '+countChanges()+' changed</span></div><div class="marker-grid">'+markers.map(markerHtml).join('')+'</div><p class="note">Tap any marker to view historical readings. Labels compare demo values over time; they are not clinical ranges or a health score.</p></section><div class="section notice">'+icon('shield')+'<div><strong>Demo data, not a diagnosis.</strong><br>Values are fictional examples and are not taken from a real person or used for medical interpretation.</div></div>';
+const trends=()=>{
+ const m=markers.find(x=>x.id===state.marker), val=latest().values[m.id], histories=state.history.slice(-state.range).reverse();
+ return heading('Biomarker trends','Review example readings across time.')+'<div class="detail-grid"><section class="panel trend-panel"><div class="row-wrap"><select class="trend-select" id="markerSelect" aria-label="Select biomarker">'+markers.map(x=>'<option value="'+x.id+'" '+(m.id===x.id?'selected':'')+'>'+x.name+'</option>').join('')+'</select><div class="tab-group" aria-label="Trend range"><button data-range="7" class="'+(state.range===7?'active':'')+'">7D</button><button data-range="30" class="'+(state.range===30?'active':'')+'">30D</button></div></div><div style="margin-top:24px" class="meta-line">Latest simulated reading</div><div class="value-line" style="margin:5px 0 7px"><span class="large-value">'+fmt(m,val)+'</span><span class="unit">'+(m.unit||'')+'</span></div><div class="marker-status '+(changed(m)?'changed':'')+'">'+icon(changed(m)?'trends':'check')+(changed(m)?'Changed since last reading':'Unchanged since last reading')+'</div><div class="chart-wrap"><canvas id="trendChart" role="img" aria-label="'+m.name+' trend for last '+state.range+' days"></canvas></div><p class="note">Example values, not clinically validated. No reference or diagnostic ranges are applied.</p></section><section class="panel"><div class="panel-title"><h2>About this marker</h2><span class="marker-icon '+m.color+'">'+icon(m.icon)+'</span></div><p class="note">'+m.about+'</p><div style="margin-top:22px" class="panel-title"><h2>Reading history</h2><span class="muted" style="font-size:12px">'+histories.length+' results</span></div><div style="max-height:330px;overflow:auto">'+histories.map(h=>'<div class="history-row"><div><b>'+shortDay(h.date)+'</b><small>Accepted · demo</small></div><b>'+fmt(m,h.values[m.id])+' '+(m.unit||'')+'</b></div>').join('')+'</div></section></div><section class="section"><div class="section-heading"><h2>Explore markers</h2></div><div class="marker-grid">'+markers.map(markerHtml).join('')+'</div></section>';
+};
+const samples=()=>heading('Sample history','Explore simulated results and add another example reading.')+'<section class="panel sample-panel"><div class="panel-title"><h2>Example records</h2><span class="pill neutral">'+state.history.length+' samples</span></div><p class="note">Add a fictional reading on the next demo day to see how the trends update.</p><button class="primary" data-action="simulate">'+icon('sync')+'Add simulated result</button><p class="note">'+escapeHtml(state.lastEvent)+'</p></section><section class="panel section"><div class="panel-title"><h2>Recent results</h2></div>'+state.history.slice(-12).reverse().map(h=>'<div class="history-row"><div><b>'+fullDay(h.date)+'</b><small>Fictional sample</small></div><span class="pill neutral">10 markers</span></div>').join('')+'</section>';
+const profile=()=>heading('Profile & privacy','Personalize your demo experience.')+'<section class="panel"><div class="sample-id"><div class="profile-icon iconbutton" style="width:52px;height:52px">'+escapeHtml(initials())+'</div><div style="min-width:0;overflow-wrap:anywhere"><strong>'+escapeHtml(state.name)+'</strong><small>Display name · fictional readings</small></div></div><form id="profileForm" class="name-form"><div class="field"><label for="displayName">Display name or nickname</label><input id="displayName" name="displayName" type="text" maxlength="60" autocomplete="off" placeholder="Enter a display name" value="'+escapeHtml(state.name==='Demo member'?'':state.name)+'"></div><button class="primary" type="submit">Save name</button></form><div class="local-data"><h3>Local demo data</h3><p>'+(storageAvailable?'Your display name and simulated readings are stored on this browser and retained after refresh. They are not uploaded or synced to a server.':'Browser storage is unavailable. Changes may be lost on refresh.')+' Do not enter real health data.</p><button class="secondary" style="margin-top:12px" data-action="reset">Clear local demo data</button></div></section><section class="notice section">'+icon('shield')+'<div><strong>Private to this browser</strong><br>This demonstration does not store medical records, connect to equipment, diagnose conditions or share your data with other people.</div></section>';
+function render(){
+ if(!STORAGE_KEY)return;
+ persistDemo();$('.top-actions .profile-icon').textContent=initials();
+ $('#desktopNav').innerHTML=navHtml();$('#mobileNav').innerHTML=navHtml();$('#topTitle').textContent=navigation.find(x=>x[0]===state.page)[1];
+ $('#app').innerHTML=({overview,trends,samples,profile}[state.page])();
+ if(state.page==='trends') requestAnimationFrame(drawChart);
+}
+function go(page,scroll=true){if(!STORAGE_KEY||!navigation.some(n=>n[0]===page))return;state.page=page;render();if(scroll)window.scrollTo({top:0,behavior:'instant'});history.replaceState(null,'','#'+page)}
+function drawChart(){
+ const c=$('#trendChart');if(!c)return;
+ const m=markers.find(x=>x.id===state.marker), data=state.history.slice(-state.range), ctx=c.getContext('2d'), box=c.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+ const w=Math.max(200,box.width),h=Math.max(130,box.height);
+ c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);
+ const vals=data.map(x=>m.kind==='number'?x.values[m.id]:m.levels.indexOf(x.values[m.id]));
+ let min,max,steps;
+ if(m.kind==='grade'){min=0;max=m.levels.length-1;steps=max||1;}else{min=Math.min(...vals);max=Math.max(...vals);const pad=Math.max((max-min)*.25,m.id==='sg'?.001:.1);min-=pad;max+=pad;steps=4;}
+ const l=m.kind==='grade'?67:51,r=w-15,t=16,b=h-30;
+ const y=v=>b-(v-min)/(max-min||1)*(b-t);const x=i=>l+(r-l)*i/Math.max(1,vals.length-1);
+ ctx.font='11px system-ui';ctx.textBaseline='middle';
+ for(let k=0;k<=steps;k++){const v=min+(max-min)*k/steps,yy=y(v);ctx.strokeStyle='#e5edeb';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(l,yy);ctx.lineTo(r,yy);ctx.stroke();ctx.fillStyle='#728481';ctx.textAlign='right';ctx.fillText(m.kind==='grade'?m.levels[Math.round(v)]:v.toFixed(m.dec),l-8,yy);}
+ const grad=ctx.createLinearGradient(0,t,0,b);grad.addColorStop(0,'#47b19a36');grad.addColorStop(1,'#47b19a03');ctx.beginPath();ctx.moveTo(x(0),b);vals.forEach((v,i)=>ctx.lineTo(x(i),y(v)));ctx.lineTo(x(vals.length-1),b);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
+ ctx.beginPath();vals.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v)));ctx.lineWidth=2.5;ctx.strokeStyle='#168b78';ctx.lineJoin='round';ctx.stroke();
+ vals.forEach((v,i)=>{if(data.length>14&&i%5!==0&&i!==vals.length-1)return;ctx.beginPath();ctx.arc(x(i),y(v),i===vals.length-1?4.5:3,0,Math.PI*2);ctx.fillStyle='#128e79';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke()});
+ ctx.fillStyle='#748582';ctx.textAlign='center';const labels=[0,Math.floor((data.length-1)/2),data.length-1];labels.forEach(i=>{ctx.fillText(shortDay(data[i].date),Math.min(w-27,Math.max(26,x(i))),h-10);});
+}
+let toastTimer;
+function toast(message){const t=$('#toast');t.textContent=message;t.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('visible'),3500)}
+function closeModal(){$('#modal').hidden=true;$('#modal').innerHTML=''}
+function showModal(body){const overlay=$('#modal');overlay.innerHTML='<div class="dialog" role="dialog" aria-modal="true" aria-label="Sample demo">'+body+'</div>';overlay.hidden=false;overlay.querySelector('button')?.focus()}
+function addSample(){
+ state.demoDay++;const d=currentDay();
+ const next={...latest().values,glucose:[0.4,0.5,0.6][state.demoDay%3],ph:[6.3,6.4,6.2][state.demoDay%3],sg:[1.019,1.018,1.017][state.demoDay%3],protein:state.demoDay%3===1?'Trace':'Negative'};
+ state.history.push({date:d,values:next});state.history=state.history.slice(-365);
+ state.lastEvent='A fictional sample was added to your local journal.';
+ go('overview');toast('New simulated sample added.');
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-go],[data-action],[data-marker],[data-range]');if(!t)return;
+ if(!STORAGE_KEY)return;
+ if(t.dataset.go){go(t.dataset.go);return}
+ if(t.dataset.marker){state.marker=t.dataset.marker;go('trends');return}
+ if(t.dataset.range){state.range=Number(t.dataset.range);render();return}
+ switch(t.dataset.action){
+ case 'simulate':showModal('<div class="dialog-top"><h2>Add fictional result?</h2><button data-action="close" aria-label="Close">×</button></div><p>This creates an illustrative sample for the next demo day. It is not real medical data.</p><button class="primary" data-action="add">Add simulated result</button><button class="secondary" data-action="close">Cancel</button>');break;
+ case 'add':closeModal();addSample();break;
+ case 'close':closeModal();break;
+ case 'reset':showModal('<div class="dialog-top"><h2>Clear demo data?</h2><button data-action="close" aria-label="Close">×</button></div><p>This clears the locally saved name and fictional history.</p><button class="primary" data-action="confirm-reset">Clear and reset</button><button class="secondary" data-action="close">Cancel</button>');break;
+ case 'confirm-reset':try{localStorage.removeItem(STORAGE_KEY)}catch(err){}location.reload();break;
+ }
+});
+document.addEventListener('submit',e=>{if(e.target.id==='profileForm'){e.preventDefault();state.name=cleanName($('#displayName').value)||'Demo member';render();toast(storageAvailable?'Display name saved on this browser.':'Display name saved for this session only.')}});
+document.addEventListener('change',e=>{if(e.target.id==='markerSelect'){state.marker=e.target.value;render()}});
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+window.addEventListener('hashchange',()=>{const p=location.hash.slice(1);if(p&&navigation.some(x=>x[0]===p))go(p)});
+window.addEventListener('resize',()=>{if(STORAGE_KEY&&state.page==='trends')drawChart()});
+window.startWeScreen = function(userId){
+  STORAGE_KEY='wescreen-demo-user-v1:'+userId;
+  state.name='Demo member';state.demoDay=0;state.marker='glucose';state.range=7;state.history=[];state.page='overview';state.lastEvent='No new demonstration samples yet.';
+  base=new Date();base.setHours(8,12,0,0);storageAvailable=true;
+  for(let i=-30;i<0;i++)state.history.push({date:dateAt(i),values:valuesFor(i)});
+  restoreDemo();
+  const first=location.hash.slice(1);go(navigation.some(n=>n[0]===first)?first:'overview',false);
+};
+window.lockWeScreen=function(){
+  STORAGE_KEY='';state.name='Demo member';state.history=[];state.page='overview';
+  closeModal();$('#app').innerHTML='';$('#desktopNav').innerHTML='';$('#mobileNav').innerHTML='';$('.top-actions .profile-icon').textContent='DM';
+};
+
+</script>
+<script>window.WESCREEN_AUTH_CONFIG = { url: "https://piuimywzebqhhziuauht.supabase.co", publishableKey: "sb_publishable_oCXay_Sgt3M7DMvFEbj3bA_wvXvucLn" };</script>
+<script>
+'use strict';
+(() => {
+  const el=id=>document.getElementById(id);
+  const screen=el('authScreen'), shell=el('dashboardShell'), mobileNav=el('mobileNav');
+  const form=el('authSend'), verifyForm=el('authVerify');
+  const identifier=el('identifier'), otp=el('otp'), status=el('authStatus');
+  const send=el('sendOtp'), verify=el('verifyOtp'), resend=el('resendOtp');
+  const signOut=el('signOut');
+  const conf=window.WESCREEN_AUTH_CONFIG||{};
+  const REMEMBER_KEY='wescreen-auth-login-start-v1', MAX_AGE=30*24*60*60*1000;
+  let destination='', client=null, busy=false, resendUntil=0, timer, activeId=null, sessionStart=0, expiryTimer;
+  const showStatus=(message,error=false)=>{status.textContent=message;status.classList.toggle('error',error)};
+  const credentials=()=>({email:destination});
+  const lock=(message='')=>{
+    activeId=null;window.lockWeScreen();shell.hidden=true;mobileNav.hidden=true;screen.hidden=false;
+    if(message)showStatus(message,true);
+  };
+  const localMarker=()=>{try{return JSON.parse(localStorage.getItem(REMEMBER_KEY)||'null')}catch{return null}};
+  const remember=(uid,start)=>{try{localStorage.setItem(REMEMBER_KEY,JSON.stringify({uid,start}))}catch{}};
+  const forget=()=>{try{localStorage.removeItem(REMEMBER_KEY)}catch{}};
+  function showDashboard(session,start){
+    if(!session?.user?.id)return;
+    sessionStart=start;activeId=session.user.id;remember(activeId,start);
+    screen.hidden=true;shell.hidden=false;mobileNav.hidden=false;
+    window.startWeScreen(activeId);
+    scheduleExpiry();
+  }
+  function scheduleExpiry(){
+    clearTimeout(expiryTimer);
+    const remaining=MAX_AGE-(Date.now()-sessionStart);
+    if(remaining<=0){void exit('Your sign-in has expired. Please request a new code.');return}
+    expiryTimer=setTimeout(scheduleExpiry,Math.min(remaining,2147483647));
+  }
+  async function exit(message=''){
+    // Clear the local UI first; the provider revokes the local session.
+    clearTimeout(expiryTimer);
+    forget();lock(message);
+    resetForm();
+    if(message)showStatus(message,true);
+    if(client){try{const {error}=await client.auth.signOut({scope:'local'});if(error)showStatus('Signed out of this screen; network sign-out could not be confirmed.',true)}catch{showStatus('Signed out of this screen; network sign-out could not be confirmed.',true)}}
+  }
+  function resetForm(){
+    verifyForm.hidden=true;form.hidden=false;otp.value='';destination='';showStatus('');
+  }
+  function disableBusy(value){busy=value;send.disabled=value||!client;verify.disabled=value;updateResend()}
+  function updateResend(){
+    const seconds=Math.max(0,Math.ceil((resendUntil-Date.now())/1000));
+    resend.disabled=busy||seconds>0||!client;
+    resend.textContent=seconds?'Resend in '+seconds+'s':'Resend code';
+  }
+  function startCountdown(){resendUntil=Date.now()+60000;clearInterval(timer);updateResend();timer=setInterval(()=>{updateResend();if(Date.now()>=resendUntil)clearInterval(timer)},1000)}
+  function normaliseIdentifier(){
+    const value=identifier.value.trim();
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)?value:'';
+  }
+  async function requestCode(){
+    if(!client||busy)return;
+    showStatus('');disableBusy(true);
+    try {
+      const {error}=await client.auth.signInWithOtp({...credentials(),options:{shouldCreateUser:true}});
+      if(error)throw error;
+      el('authSent').textContent='Check your email for a six-digit code.';
+      form.hidden=true;verifyForm.hidden=false;otp.value='';startCountdown();otp.focus();
+      showStatus('Code requested.');
+    }catch{showStatus('Could not send a code. Check the details or wait a moment before trying again.',true)}
+    finally{disableBusy(false)}
+  }
+  form.addEventListener('submit',e=>{
+    e.preventDefault();if(busy)return;
+    destination=normaliseIdentifier();
+    if(!destination){showStatus('Enter a valid email address.',true);return}
+    void requestCode();
+  });
+  verifyForm.addEventListener('submit',async e=>{
+    e.preventDefault();if(busy||!client)return;
+    if(!/^\d{6}$/.test(otp.value.trim())){showStatus('Enter the 6-digit code.',true);return}
+    disableBusy(true);showStatus('');
+    try{
+      const {data,error}=await client.auth.verifyOtp({...credentials(),token:otp.value.trim(),type:'email'});
+      if(error||!data?.session?.user?.id)throw error||new Error('No verified session');
+      otp.value='';identifier.value='';destination='';resetForm();showDashboard(data.session,Date.now());
+    }catch{showStatus('The code could not be verified. Check it or request a new one.',true)}
+    finally{disableBusy(false)}
+  });
+  resend.addEventListener('click',()=>{if(!busy&&Date.now()>=resendUntil)void requestCode()});
+  el('changeIdentifier').addEventListener('click',()=>{if(!busy){resetForm();identifier.focus()}});
+  signOut.addEventListener('click',()=>void exit());
+  window.addEventListener('focus',()=>{if(activeId&&Date.now()-sessionStart>=MAX_AGE)void exit('Your sign-in has expired. Please request a new code.')});
+  async function init(){
+    disableBusy(true);
+    if(!conf.url||!conf.publishableKey){showStatus('Authentication service has not been connected yet.',true);disableBusy(false);return}
+    try{
+      const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+      client=createClient(conf.url,conf.publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'wescreen-auth-token-v1'}});
+      const {data,error}=await client.auth.getSession();
+      const session=data?.session, marker=localMarker();
+      if(error)throw error;
+      if(session&&marker?.uid===session.user.id&&Number.isFinite(marker.start)&&Date.now()>=marker.start&&Date.now()-marker.start<MAX_AGE)showDashboard(session,marker.start);
+      else if(session)await exit('Please verify your sign-in again.');
+      client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'&&activeId){forget();lock('Please sign in again.');resetForm()}});
+      // Check other open tabs and enforce the local remembered-login deadline.
+      window.addEventListener('storage',e=>{if(e.key===REMEMBER_KEY&&activeId&&!localMarker())lock('Please sign in again.')});
+    }catch{client=null;showStatus('Authentication is temporarily unavailable. Please try again later.',true)}
+    finally{disableBusy(false)}
+  }
+  void init();
+})();
+
+</script>
+</body>
+</html>
