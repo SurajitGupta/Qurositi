@@ -15,7 +15,7 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .name-form{margin:18px 0 10px;display:flex;align-items:flex-end;gap:10px}.name-form .field{flex:1;margin:0;min-width:0}.name-form .field input{min-height:46px;background:#f9fcfb}.name-form .primary{flex:none}.local-data{margin-top:20px;border-top:1px solid var(--border);padding-top:18px}.local-data h3{font-size:16px}.local-data p{font-size:14px;color:var(--muted);margin-top:7px}.eyebrow{overflow-wrap:anywhere}.profile-icon{overflow:hidden}.name-form input{font-size:16px}
 @media(max-width:410px){.name-form{flex-direction:column;align-items:stretch}.name-form .primary{width:100%}}
-[hidden]{display:none!important}.auth-screen{min-height:100dvh;display:grid;place-items:center;padding:26px;background:radial-gradient(ellipse at 25% 10%,#d3ebe5 0,transparent 53%),linear-gradient(130deg,#f4f8f7,#e3efec)}.auth-card{width:min(100%,440px);background:#fff;border:1px solid var(--border);border-radius:25px;box-shadow:0 16px 70px #183b3616;padding:34px}.auth-card .brand{padding:0}.auth-intro{margin:30px 0 20px}.auth-intro h1{font-size:28px;letter-spacing:-.85px;margin-bottom:6px}.auth-intro p,.auth-sent{font-size:14px;color:var(--muted)}.auth-method{display:flex;background:#edf4f1;padding:4px;border-radius:12px;gap:4px;margin-bottom:22px}.auth-method button{flex:1;border:none;background:transparent;padding:11px 5px;border-radius:9px;font-size:14px;font-weight:650;color:var(--muted)}.auth-method button[aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 2px 7px #254b3915}.auth-btn{width:100%;justify-content:center;margin-top:2px}.auth-card input{font-size:16px;min-height:48px}.auth-sent{margin:0 0 17px;overflow-wrap:anywhere}.auth-links{display:flex;gap:12px;justify-content:space-between;margin-top:14px}.auth-links button{background:none;border:none;padding:8px 0;color:var(--teal);font-size:12px;font-weight:650}.auth-message{font-size:13px;line-height:1.5;color:#526c63;margin-top:14px;min-height:20px}.auth-message.error{color:#a34b39}.auth-privacy{border-top:1px solid var(--border);padding-top:16px;margin-top:18px;font-size:12px;color:var(--muted)}.logout-btn{font-size:12px;padding:9px 12px;white-space:nowrap}@media(max-width:500px){.auth-card{padding:24px}.logout-btn{padding:7px 8px;font-size:11px}.top-actions .demo-chip{display:none}.auth-screen{padding:16px}} 
+[hidden]{display:none!important}.auth-screen{min-height:100dvh;display:grid;place-items:center;padding:26px;background:radial-gradient(ellipse at 25% 10%,#d3ebe5 0,transparent 53%),linear-gradient(130deg,#f4f8f7,#e3efec)}.auth-card{width:min(100%,440px);background:#fff;border:1px solid var(--border);border-radius:25px;box-shadow:0 16px 70px #183b3616;padding:34px}.auth-card .brand{padding:0}.auth-intro{margin:30px 0 20px}.auth-intro h1{font-size:28px;letter-spacing:-.85px;margin-bottom:6px}.auth-intro p,.auth-sent{font-size:14px;color:var(--muted)}.auth-btn{width:100%;justify-content:center;margin-top:2px}.auth-card input{font-size:16px;min-height:48px}.auth-sent{margin:0 0 17px;overflow-wrap:anywhere}.auth-links{display:flex;gap:12px;justify-content:space-between;margin-top:14px}.auth-links button{background:none;border:none;padding:8px 0;color:var(--teal);font-size:12px;font-weight:650}.auth-message{font-size:13px;line-height:1.5;color:#526c63;margin-top:14px;min-height:20px}.auth-message.error{color:#a34b39}.auth-privacy{border-top:1px solid var(--border);padding-top:16px;margin-top:18px;font-size:12px;color:var(--muted)}.logout-btn{font-size:12px;padding:9px 12px;white-space:nowrap}@media(max-width:500px){.auth-card{padding:24px}.logout-btn{padding:7px 8px;font-size:11px}.top-actions .demo-chip{display:none}.auth-screen{padding:16px}} 
 
 </style>
 </head>
@@ -23,11 +23,7 @@
 <section class="auth-screen" id="authScreen" aria-labelledby="authTitle">
   <div class="auth-card">
     <div class="brand"><div class="brand-mark"><span></span><i></i></div><div><strong>we<span>screen</span></strong><small>Health companion</small></div></div>
-    <div class="auth-intro"><h1 id="authTitle">Welcome to WeScreen</h1><p>Sign in to view your biomarker dashboard.</p></div>
-    <div id="authMethod" class="auth-method" aria-label="Sign-in method">
-      <button type="button" data-auth-method="email" aria-pressed="true">Email</button>
-      <button type="button" data-auth-method="phone" aria-pressed="false">Mobile</button>
-    </div>
+    <div class="auth-intro"><h1 id="authTitle">Welcome to WeScreen</h1><p>Enter your email address to receive a one-time sign-in code.</p></div>
     <form id="authSend" autocomplete="on">
       <div class="field"><label id="identifierLabel" for="identifier">Email address</label><input id="identifier" name="identifier" type="email" autocomplete="email" required placeholder="name@example.com"></div>
       <button id="sendOtp" class="primary auth-btn" type="submit">Send OTP</button>
@@ -36,7 +32,7 @@
       <p class="auth-sent" id="authSent"></p>
       <div class="field"><label for="otp">One-time code</label><input id="otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" minlength="6" pattern="[0-9]{6}" placeholder="Enter 6-digit code" required></div>
       <button id="verifyOtp" class="primary auth-btn" type="submit">Verify and sign in</button>
-      <div class="auth-links"><button type="button" id="changeIdentifier">Change sign-in details</button><button type="button" id="resendOtp" disabled>Resend code</button></div>
+      <div class="auth-links"><button type="button" id="changeIdentifier">Change email address</button><button type="button" id="resendOtp" disabled>Resend code</button></div>
     </form>
     <p id="authStatus" class="auth-message" role="status" aria-live="polite"></p>
     <p class="auth-privacy">Sign-in is remembered on this browser for up to 30 days. Fictional sample data only; never enter actual medical information.</p>
@@ -235,15 +231,15 @@ window.lockWeScreen=function(){
 (() => {
   const el=id=>document.getElementById(id);
   const screen=el('authScreen'), shell=el('dashboardShell'), mobileNav=el('mobileNav');
-  const form=el('authSend'), verifyForm=el('authVerify'), methods=el('authMethod');
+  const form=el('authSend'), verifyForm=el('authVerify');
   const identifier=el('identifier'), otp=el('otp'), status=el('authStatus');
   const send=el('sendOtp'), verify=el('verifyOtp'), resend=el('resendOtp');
   const signOut=el('signOut');
   const conf=window.WESCREEN_AUTH_CONFIG||{};
   const REMEMBER_KEY='wescreen-auth-login-start-v1', MAX_AGE=30*24*60*60*1000;
-  let method='email', destination='', client=null, busy=false, resendUntil=0, timer, activeId=null, sessionStart=0, expiryTimer;
+  let destination='', client=null, busy=false, resendUntil=0, timer, activeId=null, sessionStart=0, expiryTimer;
   const showStatus=(message,error=false)=>{status.textContent=message;status.classList.toggle('error',error)};
-  const credentials=()=>method==='email'?{email:destination}:{phone:destination};
+  const credentials=()=>({email:destination});
   const lock=(message='')=>{
     activeId=null;window.lockWeScreen();shell.hidden=true;mobileNav.hidden=true;screen.hidden=false;
     if(message)showStatus(message,true);
@@ -272,15 +268,8 @@ window.lockWeScreen=function(){
     if(message)showStatus(message,true);
     if(client){try{const {error}=await client.auth.signOut({scope:'local'});if(error)showStatus('Signed out of this screen; network sign-out could not be confirmed.',true)}catch{showStatus('Signed out of this screen; network sign-out could not be confirmed.',true)}}
   }
-  function setMethod(next){
-    method=next;identifier.value='';identifier.type=next==='email'?'email':'tel';
-    identifier.autocomplete=next==='email'?'email':'tel';identifier.placeholder=next==='email'?'name@example.com':'+91 98765 43210';
-    el('identifierLabel').textContent=next==='email'?'Email address':'Mobile number (with country code)';
-    methods.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.authMethod===next)));
-    showStatus('');
-  }
   function resetForm(){
-    verifyForm.hidden=true;form.hidden=false;methods.hidden=false;otp.value='';destination='';showStatus('');
+    verifyForm.hidden=true;form.hidden=false;otp.value='';destination='';showStatus('');
   }
   function disableBusy(value){busy=value;send.disabled=value||!client;verify.disabled=value;updateResend()}
   function updateResend(){
@@ -291,9 +280,7 @@ window.lockWeScreen=function(){
   function startCountdown(){resendUntil=Date.now()+60000;clearInterval(timer);updateResend();timer=setInterval(()=>{updateResend();if(Date.now()>=resendUntil)clearInterval(timer)},1000)}
   function normaliseIdentifier(){
     const value=identifier.value.trim();
-    if(method==='email')return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)?value:'';
-    const phone=value.replace(/[\s()-]/g,'');
-    return /^\+[1-9]\d{7,14}$/.test(phone)?phone:'';
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)?value:'';
   }
   async function requestCode(){
     if(!client||busy)return;
@@ -301,17 +288,16 @@ window.lockWeScreen=function(){
     try {
       const {error}=await client.auth.signInWithOtp({...credentials(),options:{shouldCreateUser:true}});
       if(error)throw error;
-      el('authSent').textContent='Check your '+(method==='email'?'email':'SMS messages')+' for a six-digit code.';
-      methods.hidden=true;form.hidden=true;verifyForm.hidden=false;otp.value='';startCountdown();otp.focus();
+      el('authSent').textContent='Check your email for a six-digit code.';
+      form.hidden=true;verifyForm.hidden=false;otp.value='';startCountdown();otp.focus();
       showStatus('Code requested.');
     }catch{showStatus('Could not send a code. Check the details or wait a moment before trying again.',true)}
     finally{disableBusy(false)}
   }
-  methods.addEventListener('click',e=>{const b=e.target.closest('[data-auth-method]');if(b&&!busy)setMethod(b.dataset.authMethod)});
   form.addEventListener('submit',e=>{
     e.preventDefault();if(busy)return;
     destination=normaliseIdentifier();
-    if(!destination){showStatus(method==='email'?'Enter a valid email address.':'Enter a valid number with its country code, such as +91.',true);return}
+    if(!destination){showStatus('Enter a valid email address.',true);return}
     void requestCode();
   });
   verifyForm.addEventListener('submit',async e=>{
@@ -319,7 +305,7 @@ window.lockWeScreen=function(){
     if(!/^\d{6}$/.test(otp.value.trim())){showStatus('Enter the 6-digit code.',true);return}
     disableBusy(true);showStatus('');
     try{
-      const {data,error}=await client.auth.verifyOtp({...credentials(),token:otp.value.trim(),type:method==='email'?'email':'sms'});
+      const {data,error}=await client.auth.verifyOtp({...credentials(),token:otp.value.trim(),type:'email'});
       if(error||!data?.session?.user?.id)throw error||new Error('No verified session');
       otp.value='';identifier.value='';destination='';resetForm();showDashboard(data.session,Date.now());
     }catch{showStatus('The code could not be verified. Check it or request a new one.',true)}
